@@ -127,9 +127,31 @@
   .toast.show { opacity: 1; }
   footer { color: var(--muted); text-align: center; padding: 20px 0 40px; font-size: .85rem; border-top: 1px solid var(--line); }
 
+  /* The cat and the panda: around the avatar, and a cat that crosses the top bar now and then. */
+  .pet { position: absolute; font-size: 1.9rem; line-height: 1; animation: bob 2.4s ease-in-out infinite; user-select: none; }
+  .pet.cat { right: -10px; top: -8px; }
+  .pet.panda { left: -12px; bottom: -6px; animation-delay: -1.2s; }
+  @keyframes bob { 50% { transform: translateY(-6px) rotate(6deg); } }
+  .walk { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .walker { position: absolute; bottom: 0; left: 100%; font-size: 1.35rem; line-height: 1; background: none; border: 0; padding: 0; cursor: pointer; pointer-events: auto; animation: walk 45s linear infinite, hop .35s ease-in-out infinite alternate; }
+  @keyframes walk { 0%, 60% { left: 100%; } 90%, 100% { left: -40px; } }
+  @keyframes hop { to { transform: translateY(-3px); } }
+
+  /* Who am I + badges, like the About and Badges blocks of a Roblox profile */
+  .about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 32px; background: var(--surface); border-radius: 12px; padding: 24px; }
+  .about h2 { margin-bottom: 10px; }
+  .about p { margin: 0 0 10px; max-width: 520px; }
+  .about .wink { color: var(--muted); font-style: italic; }
+  .about h3 { margin: 4px 0 14px; font-size: 1.05rem; }
+  .badge-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 16px 10px; }
+  .rbadge { text-align: center; font-size: .78rem; font-weight: 600; line-height: 1.3; text-wrap: balance; }
+  .rbadge .ic { width: 62px; height: 62px; margin: 0 auto 7px; border-radius: 50%; display: grid; place-items: center; font-size: 1.75rem; box-shadow: inset 0 -4px 0 rgba(0,0,0,.25); transition: transform .2s; }
+  .rbadge:hover .ic { transform: rotate(-10deg) scale(1.08); }
+  @media (max-width: 760px) { .about { grid-template-columns: 1fr; } }
+
   @media (max-width: 960px) { .top nav { display: none; } }
   @media (max-width: 520px) { .search { display: none; } .lang { margin-left: auto; } }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .tile .thumb { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .tile .thumb, .rbadge .ic { transition: none; } .pet { animation: none; } .walk { display: none; } }
 </style>
 </head>
 <body>
@@ -138,6 +160,7 @@
   <div class="in">
     <a class="brand" href="#"><img src="https://cdn.discordapp.com/avatars/291463810449932298/5ecf715d514911b873328fa9fd734567.png?size=64" alt="">Swan</a>
     <nav>
+      <a href="#about" data-i18n="nav_about">About</a>
       <a href="#work" data-i18n="nav_work">Work</a>
       <a href="#experience" data-i18n="nav_exp">Experience</a>
       <a href="#skills" data-i18n="nav_skills">Skills</a>
@@ -150,11 +173,12 @@
       <button type="button" data-lang="fr">FR</button>
     </div>
   </div>
+  <div class="walk" aria-hidden="true"><button class="walker" type="button" tabindex="-1">🐈</button></div>
 </div>
 
 <main class="page">
   <section class="profile">
-    <div class="avatar"><img src="https://cdn.discordapp.com/avatars/291463810449932298/5ecf715d514911b873328fa9fd734567.png?size=256" alt="Swan avatar"></div>
+    <div class="avatar"><img src="https://cdn.discordapp.com/avatars/291463810449932298/5ecf715d514911b873328fa9fd734567.png?size=256" alt="Swan avatar"><span class="pet cat" aria-hidden="true">🐈</span><span class="pet panda" aria-hidden="true">🐼</span></div>
     <div class="info">
       <h1>Swan</h1>
       <p class="handle">@IamSwanDEV · <span class="status" data-i18n="status">Available for remote work</span></p>
@@ -168,6 +192,21 @@
         <a class="btn primary" href="#work" data-i18n="see_work">See my work</a>
         <a class="btn" href="#cv" data-i18n="cv_btn">My CV</a>
         <button class="btn copy-discord" type="button" data-i18n="discord_btn">Discord: iamswan</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="about">
+      <div>
+        <h2 data-i18n="about_title">Who am I?</h2>
+        <p data-i18n="about_p">A motivated and passionate 4th-year junior, hungry for knowledge and eager to grow both personally and professionally.</p>
+        <p class="wink" data-i18n="about_wink">(Written without ChatGPT, I swear.)</p>
+        <p class="sub" data-i18n="about_more">Epitech student in Montpellier and co-founder of Nyskape Studio.</p>
+      </div>
+      <div>
+        <h3 data-i18n="badges_title">Badges</h3>
+        <div class="badge-grid" id="badge-list"></div>
       </div>
     </div>
   </section>
@@ -230,7 +269,7 @@
   </section>
 </main>
 
-<footer>&copy; <span id="year"></span> Swan (IamSwanDEV)</footer>
+<footer>🐈 🐼 &copy; <span id="year"></span> Swan (IamSwanDEV)</footer>
 
 <dialog id="game">
   <div class="player" id="player"></div>
@@ -267,7 +306,11 @@
       contact_title: "Let's work together",
       contact_sub: "Open to full-time, part-time and commissions. Message me on Discord.",
       copied: "Discord username copied: iamswan",
-      search: "Search", stat_games: "Games", stat_videos: "Videos", stat_tz: "Time zone", watch: "Watch", close: "Close", no_results: "No results."
+      search: "Search", stat_games: "Games", stat_videos: "Videos", stat_tz: "Time zone", watch: "Watch", close: "Close", no_results: "No results.",
+      nav_about: "About", about_title: "Who am I?", badges_title: "Badges", meow: "Meow! 🐈",
+      about_p: "A motivated and passionate 4th-year junior, hungry for knowledge and eager to grow both personally and professionally.",
+      about_wink: "(Written without ChatGPT, I swear.)",
+      about_more: "Epitech student in Montpellier and co-founder of Nyskape Studio."
     },
     fr: {
       nav_exp: "Expérience", exp_title: "Expérience",
@@ -289,11 +332,29 @@
       contact_title: "Travaillons ensemble",
       contact_sub: "Ouvert au temps plein, temps partiel et commissions. Contactez-moi sur Discord.",
       copied: "Pseudo Discord copié : iamswan",
-      search: "Rechercher", stat_games: "Jeux", stat_videos: "Vidéos", stat_tz: "Fuseau", watch: "Voir", close: "Fermer", no_results: "Aucun résultat."
+      search: "Rechercher", stat_games: "Jeux", stat_videos: "Vidéos", stat_tz: "Fuseau", watch: "Voir", close: "Fermer", no_results: "Aucun résultat.",
+      nav_about: "À propos", about_title: "Qui suis-je ?", badges_title: "Badges", meow: "Miaou ! 🐈",
+      about_p: "Un junior en 4ème année en quête de connaissances, motivé et passionné, avide d'enrichir mon expérience personnelle et professionnelle.",
+      about_wink: "(Rédigé sans ChatGPT, promis.)",
+      about_more: "Étudiant à Epitech Montpellier et co-fondateur de Nyskape Studio."
     }
   };
 
   const WOVEN_URL = "https://www.roblox.com/games/103140548975456/Woven";
+
+  // Profile badges: who Swan is outside the work. tip = hover text.
+  const BADGES = [
+    { ic: "🐈", en: "Cat person", fr: "Team chat" },
+    { ic: "🐼", en: "Panda squad", fr: "Team panda" },
+    { ic: "🎮", en: "Gamer (obviously)", fr: "Joueur (évidemment)" },
+    { ic: "💡", en: "Creating, inventing, discovering", fr: "Créer, inventer, découvrir", tip_en: "Not a slogan, I mean it!", tip_fr: "Pas un slogan, c'est sincère !" },
+    { ic: "🏐", en: "Volleyball", fr: "Volley-ball" },
+    { ic: "🏀", en: "Basketball", fr: "Basket" },
+    { ic: "🚀", en: "500k+ visits on Woven", fr: "500k+ visites sur Woven" },
+    { ic: "🏗️", en: "Studio co-founder", fr: "Co-fondateur de studio" },
+    { ic: "🎓", en: "Epitech, 4th year", fr: "Epitech, 4e année" },
+    { ic: "🥐", en: "Made in France", fr: "Made in France" }
+  ];
 
   // Work: yt = a video (opens the player), url + img = a live game (opens Roblox).
   const WORK = [
@@ -423,6 +484,15 @@
     Object.assign(document.querySelector(".cv-img"), { src: cv + ".png", alt: I18N[lang].cv_alt });
     renderWork();
     renderExperience();
+    document.getElementById("badge-list").replaceChildren(...BADGES.map(b => {
+      const d = el("div", "rbadge");
+      const ic = el("div", "ic", b.ic);
+      ic.style.background = iconColour(b.en);
+      ic.setAttribute("aria-hidden", "true");
+      d.append(ic, b[lang]);
+      if (b["tip_" + lang]) d.title = b["tip_" + lang];
+      return d;
+    }));
     applySearch();
   }
   document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
@@ -432,12 +502,16 @@
   setLang(lang);
 
   const toast = document.getElementById("toast");
-  document.querySelectorAll(".copy-discord").forEach(b => b.addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText("iamswan"); } catch {}
-    toast.textContent = I18N[lang].copied;
+  function showToast(text) {
+    toast.textContent = text;
     toast.classList.add("show");
     setTimeout(() => toast.classList.remove("show"), 1800);
+  }
+  document.querySelectorAll(".copy-discord").forEach(b => b.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText("iamswan"); } catch {}
+    showToast(I18N[lang].copied);
   }));
+  document.querySelector(".walker").addEventListener("click", () => showToast(I18N[lang].meow));
 
   document.getElementById("year").textContent = new Date().getFullYear();
 </script>
