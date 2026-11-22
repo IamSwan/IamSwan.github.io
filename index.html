@@ -14,6 +14,8 @@
     --bg: #111216; --bar: #191a1f; --surface: #232527; --surface-2: #2f3134; --line: #393b3d;
     --text: #f7f7f8; --muted: #bdbebe; --blue: #335fff; --blue-hover: #2b4fd9; --green: #00b06f;
     --radius: 8px;
+    /* Content width grows on big and ultra-wide screens instead of floating in a thin column. */
+    --page-w: clamp(1240px, 80vw, 1800px);
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -26,13 +28,13 @@
 
   /* Top bar */
   .top { position: sticky; top: 0; z-index: 10; background: var(--bar); border-bottom: 1px solid var(--line); }
-  .top .in { max-width: 1240px; margin: 0 auto; padding: 0 20px; height: 56px; display: flex; align-items: center; gap: 22px; }
+  .top .in { max-width: var(--page-w); margin: 0 auto; padding: 0 20px; height: 56px; display: flex; align-items: center; gap: 22px; }
   .brand { font-weight: 800; font-size: 1.15rem; text-decoration: none; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
   .brand img { width: 28px; height: 28px; border-radius: 6px; }
   .top nav { display: flex; gap: 18px; }
   .top nav a { text-decoration: none; font-weight: 600; color: var(--text); opacity: .9; white-space: nowrap; }
   .top nav a:hover { opacity: 1; text-decoration: underline; }
-  .search { flex: 1; max-width: 420px; margin-left: auto; position: relative; }
+  .search { flex: 1; min-width: 0; max-width: 420px; margin-left: auto; position: relative; }
   .search input { width: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 7px 12px 7px 34px; outline: none; }
   .search input:focus { border-color: var(--text); }
   .search::before { content: ""; position: absolute; left: 11px; top: 50%; width: 15px; height: 15px; transform: translateY(-50%); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23bdbebe' stroke-width='2.5'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E") center/contain no-repeat; }
@@ -46,7 +48,7 @@
   .lang button { background: none; border: 0; padding: 3px 10px; border-radius: 6px; cursor: pointer; font-weight: 700; font-size: .85rem; }
   .lang button[aria-pressed="true"] { background: var(--surface-2); }
 
-  .page { max-width: 1240px; margin: 0 auto; padding: 28px 20px 40px; }
+  .page { max-width: var(--page-w); margin: 0 auto; padding: 28px 20px 40px; }
   section { margin-bottom: 40px; scroll-margin-top: 76px; }
   .head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 4px; }
   h2 { font-size: 1.45rem; font-weight: 700; margin: 0; }
@@ -58,7 +60,7 @@
   .avatar { position: relative; width: 128px; height: 128px; flex-shrink: 0; }
   .avatar img { width: 100%; height: 100%; border-radius: 50%; background: var(--surface-2); display: block; }
   .avatar::after { content: ""; position: absolute; right: 8px; bottom: 8px; width: 20px; height: 20px; border-radius: 50%; background: var(--green); border: 4px solid var(--surface); }
-  .profile .info { flex: 1; min-width: 260px; }
+  .profile .info { flex: 1; min-width: min(260px, 100%); }
   h1 { font-size: 2rem; font-weight: 800; margin: 0; line-height: 1.15; }
   .handle { color: var(--muted); margin: 0 0 10px; }
   .stats { display: flex; gap: 22px; margin: 0 0 10px; flex-wrap: wrap; }
@@ -74,8 +76,8 @@
 
   /* Game tiles */
   .tiles { display: grid; gap: 16px 12px; }
-  .tiles.wide { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
-  .tiles.square { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .tiles.wide { grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr)); }
+  .tiles.square { grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr)); }
   .tile { background: none; border: 0; padding: 0; text-align: left; display: block; text-decoration: none; }
   .tile .thumb { position: relative; border-radius: var(--radius); overflow: hidden; background: var(--surface); transition: transform .15s, box-shadow .15s; }
   .tiles.wide .thumb { aspect-ratio: 16/9; }
@@ -99,7 +101,7 @@
   .none { color: var(--muted); }
 
   /* Skills as badges */
-  .badges { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .badges { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 12px; }
   .badge { background: var(--surface); border-radius: 12px; padding: 16px; }
   .badge h3 { margin: 0 0 10px; font-size: 1rem; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -133,16 +135,17 @@
   footer .hint { cursor: help; }
 
   /* Game page popup */
-  dialog { border: 0; padding: 0; border-radius: 12px; background: var(--surface); color: var(--text); width: min(900px, 94vw); }
+  /* The video shrinks on short screens (landscape phones) so the details stay visible. */
+  dialog { border: 0; padding: 0; border-radius: 12px; background: var(--surface); color: var(--text); width: min(900px, 94vw, (100dvh - 220px) * 16 / 9); min-width: min(300px, 94vw); max-height: 94dvh; overflow: auto; }
   dialog::backdrop { background: rgba(0,0,0,.75); }
   .player { aspect-ratio: 16/9; background: #000; }
   .player iframe { width: 100%; height: 100%; border: 0; display: block; }
   .details { padding: 18px 20px 20px; display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
-  .details .txt { flex: 1; min-width: 240px; }
+  .details .txt { flex: 1; min-width: min(240px, 100%); }
   .details h3 { margin: 0 0 4px; font-size: 1.4rem; }
   .details p { color: var(--muted); margin: 0 0 12px; }
 
-  .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--surface-2); padding: 8px 18px; border-radius: var(--radius); font-weight: 600; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px); text-align: center; background: var(--surface-2); padding: 8px 18px; border-radius: var(--radius); font-weight: 600; opacity: 0; transition: opacity .2s; pointer-events: none; }
   .toast.show { opacity: 1; }
   footer { color: var(--muted); text-align: center; padding: 20px 0 40px; font-size: .85rem; border-top: 1px solid var(--line); }
 
@@ -170,6 +173,16 @@
 
   @media (max-width: 960px) { .top nav { display: none; } }
   @media (max-width: 520px) { .search { display: none; } .lang { margin-left: auto; } }
+  /* Tiny screens (folded phones, split views): tighter bar, the avatar alone stands for the name. */
+  @media (max-width: 400px) {
+    .top .in, .page { padding-left: 12px; padding-right: 12px; }
+    .top .in { gap: 10px; }
+    .live { padding: 4px 9px; }
+    .live [data-i18n="online"] { display: none; }
+    .profile, .about, .contact { padding: 18px; }
+    .cv-panel { padding: 16px; }
+  }
+  @media (max-width: 300px) { .brand span { display: none; } h1 { font-size: 1.6rem; } }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .tile .thumb, .rbadge .ic { transition: none; } .pet, .nap i, .live-dot { animation: none; } .walk { display: none; } }
 </style>
 </head>
@@ -177,7 +190,7 @@
 
 <div class="top">
   <div class="in">
-    <a class="brand" href="#"><img src="https://cdn.discordapp.com/avatars/291463810449932298/5ecf715d514911b873328fa9fd734567.png?size=64" alt="">Swan</a>
+    <a class="brand" href="#"><img src="https://cdn.discordapp.com/avatars/291463810449932298/5ecf715d514911b873328fa9fd734567.png?size=64" alt=""><span>Swan</span></a>
     <nav>
       <a href="#about" data-i18n="nav_about">About</a>
       <a href="#work" data-i18n="nav_work">Work</a>
@@ -363,6 +376,9 @@
       about_more: "Issu d'Epitech Montpellier, actuellement à Epitech Berlin, et co-fondateur de Nyskape Studio."
     }
   };
+
+  // French puts a space before ? ! : ; — make it non-breaking so the mark never wraps onto its own line.
+  for (const k in I18N.fr) I18N.fr[k] = I18N.fr[k].replace(/ ([?!:;])/g, " $1");
 
   const WOVEN_URL = "https://www.roblox.com/games/103140548975456/Woven";
 
