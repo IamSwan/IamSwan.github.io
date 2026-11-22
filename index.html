@@ -152,6 +152,7 @@
       <p class="tagline" data-i18n="tagline">Roblox scripter building gameplay systems in Luau: combat, abilities, movement, data and UI. Based in France (CET), working remotely.</p>
       <div class="btns">
         <a class="btn primary sticker" href="#work" data-i18n="see_work">See my work</a>
+        <a class="btn sticker cv-link" href="cv/SwanSarliCV_EN.pdf" target="_blank" rel="noopener" data-i18n="cv_btn">My CV</a>
         <button class="btn sticker copy-discord" type="button" data-i18n="discord_btn">Discord: iamswan</button>
       </div>
     </div>
@@ -245,6 +246,7 @@
         <p class="sub" style="margin:0 auto" data-i18n="contact_sub">Open to full-time, part-time and commissions. Message me on Discord.</p>
         <div class="btns">
           <button class="btn primary sticker copy-discord" type="button" data-i18n="discord_btn">Discord: iamswan</button>
+          <a class="btn sticker cv-link" href="cv/SwanSarliCV_EN.pdf" target="_blank" rel="noopener" data-i18n="cv_btn">My CV</a>
           <a class="btn sticker" href="https://www.roblox.com/search/users?keyword=IamSwanDEV" target="_blank" rel="noopener">Roblox: @IamSwanDEV</a>
           <a class="btn sticker" href="https://discord.gg/9F7uvR3Taz" target="_blank" rel="noopener" data-i18n="server_btn">Discord server</a>
         </div>
@@ -264,7 +266,7 @@
       nav_work: "Work", nav_skills: "Skills", nav_contact: "Contact",
       status: "Available for remote work", hi: "Hi, I'm",
       tagline: "Roblox scripter building gameplay systems in Luau: combat, abilities, movement, data and UI. Based in France (CET), working remotely.",
-      see_work: "See my work", discord_btn: "Discord: iamswan", server_btn: "Discord server",
+      see_work: "See my work", cv_btn: "My CV", discord_btn: "Discord: iamswan", server_btn: "Discord server",
       work_title: "Work", work_sub: "Systems I scripted. Click a video to play it.",
       p1_t: "Fly System", p1_d: "Free-flight movement with smooth camera follow and responsive controls.",
       p2_t: "Transform & Timeout", p2_d: "Character transformation with a timed duration and cooldown, handled on the server.",
@@ -283,7 +285,7 @@
       nav_work: "Projets", nav_skills: "Compétences", nav_contact: "Contact",
       status: "Disponible en télétravail", hi: "Salut, moi c'est",
       tagline: "Scripteur Roblox : je crée des systèmes de gameplay en Luau (combat, capacités, déplacements, données et UI). Basé en France (CET), en télétravail.",
-      see_work: "Voir mes projets", discord_btn: "Discord : iamswan", server_btn: "Serveur Discord",
+      see_work: "Voir mes projets", cv_btn: "Mon CV", discord_btn: "Discord : iamswan", server_btn: "Serveur Discord",
       work_title: "Projets", work_sub: "Systèmes que j'ai scriptés. Cliquez sur une vidéo pour la lancer.",
       p1_t: "Système de vol", p1_d: "Vol libre avec caméra fluide et contrôles réactifs.",
       p2_t: "Transformation & durée limitée", p2_d: "Transformation du personnage avec durée et temps de recharge, gérés côté serveur.",
@@ -337,6 +339,7 @@
       if (s) el.textContent = s;
     });
     document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+    document.querySelectorAll(".cv-link").forEach(a => a.href = `cv/SwanSarliCV_${lang.toUpperCase()}.pdf`);
     renderExperience();
   }
   document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
