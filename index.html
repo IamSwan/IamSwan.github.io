@@ -8,277 +8,241 @@
 <link rel="icon" href="https://cdn.discordapp.com/avatars/291463810449932298/5ecf715d514911b873328fa9fd734567.png?size=64">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --ink: #3a2b3b; --muted: #7b6577; --cream: #fff8f1;
-    --pink: #e0567c; --pink-soft: #ffd6e3; --blue-soft: #d9e7ff; --yellow-soft: #fff1c2; --mint-soft: #d6f5e3;
-    --line: #3a2b3b; --surface: #fff; --on-pink: #fff; --nav-bg: rgba(255,248,241,.85);
-    --page: linear-gradient(170deg, #fff4ec 0%, #ffeef5 40%, #eef4ff 100%);
-    --radius: 18px; --shadow: 4px 4px 0 var(--line); --border: 2px solid var(--line);
-  }
-  [data-theme="dark"] {
-    --ink: #f6eaf1; --muted: #b9a6b6; --line: #f6eaf1; --surface: #2a2030; --on-pink: #2a1020; --nav-bg: rgba(24,18,28,.85);
-    --pink: #ff6f96; --pink-soft: #5a2a3c; --blue-soft: #24345a; --yellow-soft: #45304f; --mint-soft: #1f4433;
-    --page: linear-gradient(170deg, #1d1522 0%, #22172a 40%, #151a2a 100%);
-    color-scheme: dark;
+    --bg: #111216; --bar: #191a1f; --surface: #232527; --surface-2: #2f3134; --line: #393b3d;
+    --text: #f7f7f8; --muted: #bdbebe; --blue: #335fff; --blue-hover: #2b4fd9; --green: #00b06f;
+    --radius: 8px;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body {
-    margin: 0; color: var(--ink); font: 17px/1.6 "Nunito", system-ui, sans-serif;
-    background: var(--page) fixed; transition: background-color .2s, color .2s;
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 "Inter", system-ui, sans-serif; }
+  a { color: inherit; }
+  button, input { font: inherit; color: inherit; }
+
+  /* Top bar */
+  .top { position: sticky; top: 0; z-index: 10; background: var(--bar); border-bottom: 1px solid var(--line); }
+  .top .in { max-width: 1240px; margin: 0 auto; padding: 0 20px; height: 56px; display: flex; align-items: center; gap: 22px; }
+  .brand { font-weight: 800; font-size: 1.15rem; text-decoration: none; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+  .brand img { width: 28px; height: 28px; border-radius: 6px; }
+  .top nav { display: flex; gap: 18px; }
+  .top nav a { text-decoration: none; font-weight: 600; color: var(--text); opacity: .9; white-space: nowrap; }
+  .top nav a:hover { opacity: 1; text-decoration: underline; }
+  .search { flex: 1; max-width: 420px; margin-left: auto; position: relative; }
+  .search input { width: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 7px 12px 7px 34px; outline: none; }
+  .search input:focus { border-color: var(--text); }
+  .search::before { content: ""; position: absolute; left: 11px; top: 50%; width: 15px; height: 15px; transform: translateY(-50%); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23bdbebe' stroke-width='2.5'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E") center/contain no-repeat; }
+  .lang { display: flex; background: var(--surface); border-radius: var(--radius); padding: 3px; flex-shrink: 0; }
+  .lang button { background: none; border: 0; padding: 3px 10px; border-radius: 6px; cursor: pointer; font-weight: 700; font-size: .85rem; }
+  .lang button[aria-pressed="true"] { background: var(--surface-2); }
+
+  .page { max-width: 1240px; margin: 0 auto; padding: 28px 20px 40px; }
+  section { margin-bottom: 40px; scroll-margin-top: 76px; }
+  .head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 4px; }
+  h2 { font-size: 1.45rem; font-weight: 700; margin: 0; }
+  .head .count { color: var(--muted); font-weight: 600; }
+  .sub { color: var(--muted); margin: 0 0 14px; max-width: 760px; font-size: .93rem; }
+
+  /* Profile header, like a Roblox profile */
+  .profile { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; background: var(--surface); border-radius: 12px; padding: 24px; }
+  .avatar { position: relative; width: 128px; height: 128px; flex-shrink: 0; }
+  .avatar img { width: 100%; height: 100%; border-radius: 50%; background: var(--surface-2); display: block; }
+  .avatar::after { content: ""; position: absolute; right: 8px; bottom: 8px; width: 20px; height: 20px; border-radius: 50%; background: var(--green); border: 4px solid var(--surface); }
+  .profile .info { flex: 1; min-width: 260px; }
+  h1 { font-size: 2rem; font-weight: 800; margin: 0; line-height: 1.15; }
+  .handle { color: var(--muted); margin: 0 0 10px; }
+  .stats { display: flex; gap: 22px; margin: 0 0 10px; flex-wrap: wrap; }
+  .stats b { display: block; font-size: 1.1rem; }
+  .stats span { color: var(--muted); font-size: .85rem; }
+  .status { color: var(--green); font-weight: 600; font-size: .9rem; }
+  .tagline { color: var(--muted); margin: 4px 0 16px; max-width: 640px; }
+  .btns { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; border-radius: var(--radius); border: 0; background: var(--surface-2); font-weight: 700; cursor: pointer; text-decoration: none; }
+  .btn:hover { background: #3a3c40; }
+  .btn.primary { background: var(--blue); color: #fff; }
+  .btn.primary:hover { background: var(--blue-hover); }
+
+  /* Game tiles */
+  .tiles { display: grid; gap: 16px 12px; }
+  .tiles.wide { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+  .tiles.square { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .tile { background: none; border: 0; padding: 0; text-align: left; display: block; text-decoration: none; }
+  .tile .thumb { position: relative; border-radius: var(--radius); overflow: hidden; background: var(--surface); transition: transform .15s, box-shadow .15s; }
+  .tiles.wide .thumb { aspect-ratio: 16/9; }
+  .tiles.square .thumb { aspect-ratio: 1; display: grid; place-items: center; font-size: 2.6rem; font-weight: 800; color: rgba(255,255,255,.92); }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tiles.square .thumb img { object-fit: contain; background: #000; }
+
+  /* Clickable tiles: a pill that says what the click does, and a play button on hover. */
+  .tile.go { cursor: pointer; }
+  .tile.go:hover .thumb, .tile.go:focus-visible .thumb { transform: scale(1.03); box-shadow: 0 0 0 2px var(--text); }
+  .tile.go .thumb::after { content: ""; position: absolute; inset: 0; margin: auto; width: 54px; height: 54px; border-radius: 50%; opacity: 0; transform: scale(.8); transition: opacity .15s, transform .15s;
+    background: rgba(0,0,0,.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M8 5v14l11-7z'/%3E%3C/svg%3E") 56% 50%/26px no-repeat; backdrop-filter: blur(4px); }
+  .tile.go:hover .thumb::after, .tile.go:focus-visible .thumb::after { opacity: 1; transform: none; }
+  .pill { position: absolute; left: 8px; bottom: 8px; border-radius: 6px; padding: 1px 8px; font-size: .78rem; font-weight: 700; color: #fff; background: rgba(0,0,0,.7); line-height: 1.6; }
+  .pill.roblox { background: var(--green); box-shadow: 0 2px 8px rgba(0,176,111,.45); }
+  .tile.link .name::after { content: " ↗"; color: var(--muted); font-weight: 600; }
+  /* Full text, never cut: names balance over their lines, roles avoid a lone last word. */
+  .tile .name { font-weight: 700; margin: 8px 0 2px; line-height: 1.3; text-wrap: balance; overflow-wrap: anywhere; }
+  .tile .meta { color: var(--muted); font-size: .82rem; line-height: 1.4; text-wrap: pretty; }
+  .tile[hidden] { display: none; }
+  .none { color: var(--muted); }
+
+  /* Skills as badges */
+  .badges { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .badge { background: var(--surface); border-radius: 12px; padding: 16px; }
+  .badge h3 { margin: 0 0 10px; font-size: 1rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { background: var(--surface-2); border-radius: 999px; padding: 2px 10px; font-size: .8rem; font-weight: 600; }
+
+  /* CV: the page on the left, what to do with it on the right. */
+  .cv-panel { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 40px; align-items: center; background: var(--surface); border-radius: 12px; padding: 32px; }
+  .cv-page { position: relative; display: block; border-radius: var(--radius); overflow: hidden; box-shadow: 0 14px 36px rgba(0,0,0,.5); transition: transform .15s, box-shadow .15s; }
+  .cv-page:hover, .cv-page:focus-visible { transform: translateY(-4px); box-shadow: 0 0 0 2px var(--text), 0 20px 44px rgba(0,0,0,.55); }
+  .cv-page img { display: block; width: 100%; height: auto; }
+  .cv-info h2 { font-size: 1.9rem; margin-bottom: 6px; }
+  .cv-info .sub { margin-bottom: 18px; }
+  .cv-facts { list-style: none; padding: 0; margin: 0 0 22px; display: grid; gap: 8px; }
+  .cv-facts li { display: flex; gap: 10px; align-items: center; color: var(--muted); }
+  .cv-facts b { color: var(--text); font-weight: 600; min-width: 92px; }
+  @media (max-width: 760px) {
+    .cv-panel { grid-template-columns: 1fr; padding: 20px; gap: 24px; }
+    .cv-page { max-width: 400px; width: 100%; margin: 0 auto; }
   }
-  h1, h2, h3, .brand { font-family: "Fredoka", "Nunito", system-ui, sans-serif; }
-  a { color: var(--pink); }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; position: relative; }
 
-  /* Sticker look shared by buttons, cards and chips */
-  .sticker { background: var(--surface); border: var(--border); border-radius: var(--radius); box-shadow: var(--shadow); transition: transform .15s, box-shadow .15s; }
-  .sticker:hover { transform: translate(-2px, -2px) rotate(-.6deg); box-shadow: 6px 6px 0 var(--line); }
+  .contact { background: var(--surface); border-radius: 12px; padding: 24px; }
 
-  nav { position: sticky; top: 0; z-index: 10; background: var(--nav-bg); backdrop-filter: blur(8px); border-bottom: var(--border); }
-  nav .wrap { display: flex; align-items: center; gap: 20px; height: 62px; }
-  nav .brand { font-weight: 700; font-size: 1.3rem; color: var(--ink); margin-right: auto; text-decoration: none; }
-  nav a.link { color: var(--ink); font-weight: 700; text-decoration: none; }
-  nav a.link:hover { color: var(--pink); }
-  .lang { display: flex; border: var(--border); border-radius: 999px; overflow: hidden; background: var(--surface); }
-  .theme { background: var(--surface); border: var(--border); border-radius: 999px; width: 36px; height: 32px; cursor: pointer; font-size: 1rem; line-height: 1; padding: 0; }
-  .theme::before { content: "🌙"; }
-  [data-theme="dark"] .theme::before { content: "☀️"; }
-  .lang button { background: none; border: 0; color: var(--ink); padding: 3px 12px; cursor: pointer; font: 700 .85rem "Nunito", sans-serif; }
-  .lang button[aria-pressed="true"] { background: var(--pink); color: var(--on-pink); }
+  /* Game page popup */
+  dialog { border: 0; padding: 0; border-radius: 12px; background: var(--surface); color: var(--text); width: min(900px, 94vw); }
+  dialog::backdrop { background: rgba(0,0,0,.75); }
+  .player { aspect-ratio: 16/9; background: #000; }
+  .player iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .details { padding: 18px 20px 20px; display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
+  .details .txt { flex: 1; min-width: 240px; }
+  .details h3 { margin: 0 0 4px; font-size: 1.4rem; }
+  .details p { color: var(--muted); margin: 0 0 12px; }
 
-  header { padding: 72px 0 56px; position: relative; overflow: hidden; }
-  .blob { position: absolute; border-radius: 50%; z-index: -1; }
-  header .wrap { display: flex; gap: 40px; align-items: center; flex-wrap: wrap; }
-  .avatar-box { position: relative; }
-  .avatar { width: 150px; height: 150px; border-radius: 28px; border: 3px solid var(--line); box-shadow: 6px 6px 0 var(--line); transform: rotate(-4deg); display: block; background: var(--surface); }
-  .pet { position: absolute; font-size: 2rem; animation: bob 2.4s ease-in-out infinite; }
-  .pet.cat { right: -18px; top: -16px; }
-  .pet.panda { left: -16px; bottom: -14px; animation-delay: -1.2s; }
-  @keyframes bob { 50% { transform: translateY(-6px) rotate(6deg); } }
-  h1 { font-size: clamp(2.4rem, 6vw, 3.6rem); margin: 0 0 6px; line-height: 1.05; font-weight: 700; }
-  h1 em { font-style: normal; color: var(--pink); }
-  .tagline { color: var(--muted); font-size: 1.12rem; margin: 0 0 20px; max-width: 560px; }
-  .status { display: inline-flex; align-items: center; gap: 8px; padding: 3px 14px; font-weight: 700; font-size: .9rem; margin-bottom: 16px; border-radius: 999px; }
-  .status::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #2ecc71; border: 2px solid var(--line); }
-  .btns { display: flex; gap: 14px; flex-wrap: wrap; }
-  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 14px; font: 700 1rem "Nunito", sans-serif; color: var(--ink); cursor: pointer; text-decoration: none; }
-  .btn.primary { background: var(--pink); color: var(--on-pink); }
-
-  section { padding: 52px 0; scroll-margin-top: 40px; }
-  h2 { font-size: 2rem; margin: 0 0 6px; display: inline-flex; align-items: center; gap: 10px; }
-  h2 .label { background: linear-gradient(transparent 60%, var(--pink-soft) 60%); padding: 0 4px; }
-  .sub { color: var(--muted); margin: 0 0 28px; max-width: 760px; }
-
-  .exp { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
-  .exp li { padding: 14px 18px; }
-  .exp .game { font: 600 1.08rem "Fredoka", sans-serif; display: block; }
-  .exp .role { color: var(--muted); font-size: .94rem; }
-
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
-  .card { overflow: hidden; display: flex; flex-direction: column; }
-  .video { position: relative; aspect-ratio: 16/9; background: #000; cursor: pointer; border: 0; border-bottom: var(--border); padding: 0; width: 100%; display: block; }
-  .video img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-  .video::after { content: ""; position: absolute; inset: 0; margin: auto; width: 60px; height: 60px; border-radius: 50%; border: 2px solid var(--line); box-shadow: 3px 3px 0 var(--line); background: var(--pink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M8 5v14l11-7z'/%3E%3C/svg%3E") 55% 50%/30px no-repeat; transition: transform .15s; }
-  .video:hover::after { transform: scale(1.1); }
-  .video:has(iframe)::after { display: none; }
-  .video iframe { width: 100%; height: 100%; border: 0; display: block; }
-  .card .body { padding: 14px 18px 18px; }
-  .card h3 { margin: 0 0 4px; font-size: 1.2rem; font-weight: 600; }
-  .card p { margin: 0 0 12px; color: var(--muted); font-size: .95rem; }
-  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
-  .tag { background: var(--yellow-soft); border: 1.5px solid var(--line); font-size: .78rem; font-weight: 700; padding: 1px 10px; border-radius: 999px; }
-
-  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
-  .skill { padding: 18px 20px; }
-  .skill:nth-child(1) { background: var(--pink-soft); }
-  .skill:nth-child(2) { background: var(--blue-soft); }
-  .skill:nth-child(3) { background: var(--mint-soft); }
-  .skill h3 { margin: 0 0 10px; font-size: 1.15rem; font-weight: 600; }
-  .skill .tag { background: var(--surface); }
-
-  .cv { max-width: 640px; margin: 0 auto; overflow: hidden; }
-  .cv:hover { transform: none; box-shadow: var(--shadow); }
-  .cv img { display: block; width: 100%; height: auto; }
-  .cv-actions { display: flex; justify-content: center; margin-top: 20px; }
-
-  .contact { background: var(--yellow-soft); padding: 40px 24px; text-align: center; }
-  .contact:hover { transform: none; box-shadow: var(--shadow); }
-  .contact h2 { justify-content: center; }
-  .contact .btns { justify-content: center; margin-top: 22px; }
-
-  .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--pink); color: var(--on-pink); padding: 8px 18px; border-radius: 12px; font-weight: 700; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--surface-2); padding: 8px 18px; border-radius: var(--radius); font-weight: 600; opacity: 0; transition: opacity .2s; pointer-events: none; }
   .toast.show { opacity: 1; }
+  footer { color: var(--muted); text-align: center; padding: 20px 0 40px; font-size: .85rem; border-top: 1px solid var(--line); }
 
-  footer { color: var(--muted); text-align: center; padding: 24px 0 48px; font-size: .9rem; }
-
-  nav .brand, .lang, .theme { white-space: nowrap; flex-shrink: 0; }
-  @media (max-width: 860px) { nav a.link { display: none; } }
-  @media (max-width: 600px) { header { padding: 48px 0 32px; } }
-  @media (prefers-reduced-motion: reduce) { .pet { animation: none; } .sticker, .video::after { transition: none; } }
+  @media (max-width: 960px) { .top nav { display: none; } }
+  @media (max-width: 520px) { .search { display: none; } .lang { margin-left: auto; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .tile .thumb { transition: none; } }
 </style>
-<script>
-  // Set the theme before first paint so dark mode doesn't flash light.
-  document.documentElement.dataset.theme = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-</script>
 </head>
 <body>
 
-<nav>
-  <div class="wrap">
-    <a class="brand" href="#">Swan 🐈</a>
-    <a class="link" href="#experience" data-i18n="nav_exp">Experience</a>
-    <a class="link" href="#work" data-i18n="nav_work">Work</a>
-    <a class="link" href="#skills" data-i18n="nav_skills">Skills</a>
-    <a class="link" href="#cv" data-i18n="cv_title">CV</a>
-    <a class="link" href="#contact" data-i18n="nav_contact">Contact</a>
+<div class="top">
+  <div class="in">
+    <a class="brand" href="#"><img src="https://cdn.discordapp.com/avatars/291463810449932298/5ecf715d514911b873328fa9fd734567.png?size=64" alt="">Swan</a>
+    <nav>
+      <a href="#work" data-i18n="nav_work">Work</a>
+      <a href="#experience" data-i18n="nav_exp">Experience</a>
+      <a href="#skills" data-i18n="nav_skills">Skills</a>
+      <a href="#cv" data-i18n="cv_title">CV</a>
+      <a href="#contact" data-i18n="nav_contact">Contact</a>
+    </nav>
+    <label class="search"><input id="search" type="search" placeholder="Search" aria-label="Search"></label>
     <div class="lang" role="group" aria-label="Language">
       <button type="button" data-lang="en">EN</button>
       <button type="button" data-lang="fr">FR</button>
     </div>
-    <button class="theme" type="button" id="theme-btn" aria-label="Toggle dark theme"></button>
   </div>
-</nav>
+</div>
 
-<header>
-  <div class="blob" style="width:340px;height:340px;background:var(--pink-soft);left:-120px;top:-120px"></div>
-  <div class="blob" style="width:260px;height:260px;background:var(--blue-soft);right:-60px;bottom:-90px"></div>
-  <div class="blob" style="width:120px;height:120px;background:var(--yellow-soft);right:28%;top:30px"></div>
-  <div class="wrap">
-    <div class="avatar-box">
-      <img class="avatar" src="https://cdn.discordapp.com/avatars/291463810449932298/5ecf715d514911b873328fa9fd734567.png?size=256" alt="Swan avatar">
-      <span class="pet cat" aria-hidden="true">🐈</span>
-      <span class="pet panda" aria-hidden="true">🐼</span>
-    </div>
-    <div>
-      <div class="status sticker" data-i18n="status">Available for remote work</div>
-      <h1><span data-i18n="hi">Hi, I'm</span> <em>Swan</em></h1>
+<main class="page">
+  <section class="profile">
+    <div class="avatar"><img src="https://cdn.discordapp.com/avatars/291463810449932298/5ecf715d514911b873328fa9fd734567.png?size=256" alt="Swan avatar"></div>
+    <div class="info">
+      <h1>Swan</h1>
+      <p class="handle">@IamSwanDEV · <span class="status" data-i18n="status">Available for remote work</span></p>
+      <div class="stats">
+        <div><b id="n-games"></b><span data-i18n="stat_games">Games</span></div>
+        <div><b id="n-videos"></b><span data-i18n="stat_videos">Videos</span></div>
+        <div><b>CET</b><span data-i18n="stat_tz">Time zone</span></div>
+      </div>
       <p class="tagline" data-i18n="tagline">Roblox scripter building gameplay systems in Luau: combat, abilities, movement, data and UI. Based in France (CET), working remotely.</p>
       <div class="btns">
-        <a class="btn primary sticker" href="#work" data-i18n="see_work">See my work</a>
-        <a class="btn sticker" href="#cv" data-i18n="cv_btn">My CV</a>
-        <button class="btn sticker copy-discord" type="button" data-i18n="discord_btn">Discord: iamswan</button>
+        <a class="btn primary" href="#work" data-i18n="see_work">See my work</a>
+        <a class="btn" href="#cv" data-i18n="cv_btn">My CV</a>
+        <button class="btn copy-discord" type="button" data-i18n="discord_btn">Discord: iamswan</button>
       </div>
-    </div>
-  </div>
-</header>
-
-<main>
-  <section id="experience">
-    <div class="wrap">
-      <h2><span aria-hidden="true">🎮</span><span class="label" data-i18n="exp_title">Experience</span></h2>
-      <p class="sub" data-i18n="exp_sub">Over the last couple of years, many games and studios trusted me to help turn their ideas into reality. Here are the games I worked on and the role I held.</p>
-      <ul class="exp" id="exp-list"></ul>
     </div>
   </section>
 
   <section id="work">
-    <div class="wrap">
-      <h2><span aria-hidden="true">🎬</span><span class="label" data-i18n="work_title">Work</span></h2>
-      <p class="sub" data-i18n="work_sub">Systems I scripted. Click a video to play it.</p>
-      <div class="grid">
-        <!-- TODO(Swan): edit each project's text and tags in the I18N table below (p1..p5). -->
-        <article class="card sticker">
-          <button class="video" type="button" data-yt="ZPrxGAZ1X_Y" aria-label="Play Fly System"></button>
-          <div class="body">
-            <h3 data-i18n="p1_t">Fly System</h3>
-            <p data-i18n="p1_d">Free-flight movement with smooth camera follow and responsive controls.</p>
-            <div class="tags"><span class="tag">Luau</span><span class="tag">Movement</span><span class="tag">Camera</span></div>
-          </div>
-        </article>
-        <article class="card sticker">
-          <button class="video" type="button" data-yt="R74qpzbW0E0" aria-label="Play Transform and Timeout"></button>
-          <div class="body">
-            <h3 data-i18n="p2_t">Transform &amp; Timeout</h3>
-            <p data-i18n="p2_d">Character transformation with a timed duration and cooldown, handled on the server.</p>
-            <div class="tags"><span class="tag">Luau</span><span class="tag">Abilities</span><span class="tag">Client/Server</span></div>
-          </div>
-        </article>
-        <article class="card sticker">
-          <button class="video" type="button" data-yt="GOf1Sea9o3Q" aria-label="Play Ben 10 Demo"></button>
-          <div class="body">
-            <h3 data-i18n="p3_t">Ben 10 Demo</h3>
-            <p data-i18n="p3_d">Alien transformation gameplay demo: form switching, abilities and effects.</p>
-            <div class="tags"><span class="tag">Luau</span><span class="tag">Abilities</span><span class="tag">VFX</span></div>
-          </div>
-        </article>
-        <article class="card sticker">
-          <button class="video" type="button" data-yt="5cHxZ_Tkolc" aria-label="Play Untitled Zombie Game demo"></button>
-          <div class="body">
-            <h3 data-i18n="p4_t">Untitled Zombie Game</h3>
-            <p data-i18n="p4_d">Open-world TPS in development, team of 2, all built in 1 week: infected with per-limb health, guns with attachments and durability, synced weather and seasons, sound occlusion, and live config pushed to every server without restarts.</p>
-            <div class="tags"><span class="tag">Luau</span><span class="tag">Guns</span><span class="tag">AI</span><span class="tag">ProfileStore</span><span class="tag">Live config</span></div>
-          </div>
-        </article>
-        <article class="card sticker">
-          <a class="video" href="https://www.roblox.com/games/103140548975456/Woven" target="_blank" rel="noopener" aria-label="Play Woven on Roblox"><img src="img/woven.png" alt="" loading="lazy"></a>
-          <div class="body">
-            <h3 data-i18n="p6_t">Woven</h3>
-            <p data-i18n="p6_d">Action RPG on Roblox with 500k+ visits. Channelers weave five elements into spells, Guardians fight with sword forms. Head of UX (UI kit, HUD and menus on PC and mobile), plus full-stack work on combat, saves and the economy.</p>
-            <div class="tags"><span class="tag">Luau</span><span class="tag">UX</span><span class="tag">Combat</span><span class="tag">Saves</span><span class="tag">Mobile</span></div>
-          </div>
-        </article>
-        <article class="card sticker">
-          <button class="video" type="button" data-yt="01Mcd13_6Ts" aria-label="Play Roblox Demo 1"></button>
-          <div class="body">
-            <h3 data-i18n="p5_t">Roblox Demo 1</h3>
-            <p data-i18n="p5_d">Gameplay systems demo.</p>
-            <div class="tags"><span class="tag">Luau</span><span class="tag">Gameplay</span></div>
-          </div>
-        </article>
-      </div>
-    </div>
+    <div class="head"><h2 data-i18n="work_title">Work</h2></div>
+    <p class="sub" data-i18n="work_sub">Systems I scripted. Click a video to play it.</p>
+    <div class="tiles wide" id="work-list"></div>
   </section>
 
+  <section id="experience">
+    <div class="head"><h2 data-i18n="exp_title">Experience</h2></div>
+    <p class="sub" data-i18n="exp_sub">Over the last couple of years, many games and studios trusted me to help turn their ideas into reality. Here are the games I worked on and the role I held.</p>
+    <div class="tiles square" id="exp-list"></div>
+  </section>
+
+  <p class="none" id="no-results" hidden data-i18n="no_results">No results.</p>
+
   <section id="skills">
-    <div class="wrap">
-      <h2><span aria-hidden="true">🧰</span><span class="label" data-i18n="skills_title">Skills</span></h2>
-      <p class="sub" data-i18n="skills_sub">What I work with.</p>
-      <div class="skills">
-        <div class="skill sticker">
-          <h3 data-i18n="sk_roblox">Roblox</h3>
-          <div class="tags"><span class="tag">Luau</span><span class="tag">Knit</span><span class="tag">ProfileStore</span><span class="tag">Client/Server</span></div>
-        </div>
-        <div class="skill sticker">
-          <h3 data-i18n="sk_workflow">Workflow</h3>
-          <div class="tags"><span class="tag">Rojo</span><span class="tag">Git</span><span class="tag" data-i18n="sk_ai">AI workflows</span></div>
-        </div>
-        <div class="skill sticker">
-          <h3 data-i18n="sk_other">Beyond Roblox</h3>
-          <div class="tags"><span class="tag">C / C++</span><span class="tag">Unreal Engine 5</span></div>
-        </div>
-      </div>
+    <div class="head"><h2 data-i18n="skills_title">Skills</h2></div>
+    <p class="sub" data-i18n="skills_sub">What I work with.</p>
+    <div class="badges">
+      <div class="badge"><h3 data-i18n="sk_roblox">Roblox</h3><div class="chips"><span class="chip">Luau</span><span class="chip">Knit</span><span class="chip">ProfileStore</span><span class="chip">Client/Server</span></div></div>
+      <div class="badge"><h3 data-i18n="sk_workflow">Workflow</h3><div class="chips"><span class="chip">Rojo</span><span class="chip">Git</span><span class="chip" data-i18n="sk_ai">AI workflows</span></div></div>
+      <div class="badge"><h3 data-i18n="sk_other">Beyond Roblox</h3><div class="chips"><span class="chip">C / C++</span><span class="chip">Unreal Engine 5</span></div></div>
     </div>
   </section>
 
   <section id="cv">
-    <div class="wrap">
-      <h2><span aria-hidden="true">📄</span><span class="label" data-i18n="cv_title">CV</span></h2>
-      <p class="sub" data-i18n="cv_sub">My resume, also available as a PDF.</p>
-      <div class="cv sticker"><img class="cv-img" src="cv/SwanSarliCV_EN.png" width="1588" height="2246" loading="lazy" alt="Swan Sarli's CV"></div>
-      <div class="cv-actions"><a class="btn primary sticker cv-pdf" href="cv/SwanSarliCV_EN.pdf" target="_blank" rel="noopener" data-i18n="cv_pdf">Download PDF</a></div>
+    <div class="cv-panel">
+      <a class="cv-page cv-open" href="cv/SwanSarliCV_EN.pdf" target="_blank" rel="noopener">
+        <img class="cv-img" src="cv/SwanSarliCV_EN.png" width="1588" height="2246" loading="lazy" alt="Swan Sarli's CV">
+        <span class="pill" data-i18n="cv_open">↗ Open full size</span>
+      </a>
+      <div class="cv-info">
+        <h2 data-i18n="cv_title">CV</h2>
+        <p class="sub" data-i18n="cv_sub">My resume on one page. Click it to open it full size.</p>
+        <ul class="cv-facts">
+          <li><b data-i18n="cv_k_format">Format</b><span data-i18n="cv_v_format">PDF, A4, 1 page</span></li>
+          <li><b data-i18n="cv_k_lang">Languages</b><span>English, Français</span></li>
+        </ul>
+        <div class="btns">
+          <a class="btn primary cv-pdf" href="cv/SwanSarliCV_EN.pdf" download data-i18n="cv_pdf">Download PDF</a>
+          <button class="btn" type="button" id="cv-other" data-i18n="cv_other">Version française</button>
+        </div>
+      </div>
     </div>
   </section>
 
   <section id="contact">
-    <div class="wrap">
-      <div class="contact sticker">
-        <h2><span aria-hidden="true">💌</span><span data-i18n="contact_title">Let's work together</span></h2>
-        <p class="sub" style="margin:0 auto" data-i18n="contact_sub">Open to full-time, part-time and commissions. Message me on Discord.</p>
-        <div class="btns">
-          <button class="btn primary sticker copy-discord" type="button" data-i18n="discord_btn">Discord: iamswan</button>
-          <a class="btn sticker" href="#cv" data-i18n="cv_btn">My CV</a>
-          <a class="btn sticker" href="https://www.roblox.com/search/users?keyword=IamSwanDEV" target="_blank" rel="noopener">Roblox: @IamSwanDEV</a>
-          <a class="btn sticker" href="https://discord.gg/9F7uvR3Taz" target="_blank" rel="noopener" data-i18n="server_btn">Discord server</a>
-        </div>
+    <div class="contact">
+      <h2 data-i18n="contact_title">Let's work together</h2>
+      <p class="sub" data-i18n="contact_sub">Open to full-time, part-time and commissions. Message me on Discord.</p>
+      <div class="btns">
+        <button class="btn primary copy-discord" type="button" data-i18n="discord_btn">Discord: iamswan</button>
+        <a class="btn" href="https://www.roblox.com/users/360577794" target="_blank" rel="noopener">Roblox: @IamSwanDEV</a>
+        <a class="btn" href="https://discord.gg/9F7uvR3Taz" target="_blank" rel="noopener" data-i18n="server_btn">Discord server</a>
       </div>
     </div>
   </section>
 </main>
 
-<footer>🐈 🐼 &copy; <span id="year"></span> Swan (IamSwanDEV)</footer>
+<footer>&copy; <span id="year"></span> Swan (IamSwanDEV)</footer>
+
+<dialog id="game">
+  <div class="player" id="player"></div>
+  <div class="details">
+    <div class="txt">
+      <h3 id="g-title"></h3>
+      <p id="g-desc"></p>
+      <div class="chips" id="g-tags"></div>
+    </div>
+    <button class="btn" type="button" id="g-close" data-i18n="close">Close</button>
+  </div>
+</dialog>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -287,9 +251,9 @@
       nav_exp: "Experience", exp_title: "Experience",
       exp_sub: "Over the last couple of years, many games and studios trusted me to help turn their ideas into reality. Here are the games I worked on and the role I held.",
       nav_work: "Work", nav_skills: "Skills", nav_contact: "Contact",
-      status: "Available for remote work", hi: "Hi, I'm",
+      status: "Available for remote work",
       tagline: "Roblox scripter building gameplay systems in Luau: combat, abilities, movement, data and UI. Based in France (CET), working remotely.",
-      see_work: "See my work", cv_btn: "My CV", cv_title: "CV", cv_sub: "My resume, also available as a PDF.", cv_pdf: "Download PDF", cv_alt: "Swan Sarli's CV", discord_btn: "Discord: iamswan", server_btn: "Discord server",
+      see_work: "See my work", cv_btn: "My CV", cv_title: "CV", cv_sub: "My resume on one page. Click it to open it full size.", cv_pdf: "Download PDF", cv_open: "↗ Open full size", cv_other: "Version française", cv_k_format: "Format", cv_v_format: "PDF, A4, 1 page", cv_k_lang: "Languages", cv_alt: "Swan Sarli's CV", discord_btn: "Discord: iamswan", server_btn: "Discord server",
       work_title: "Work", work_sub: "Systems I scripted. Click a video to play it.",
       p1_t: "Fly System", p1_d: "Free-flight movement with smooth camera follow and responsive controls.",
       p2_t: "Transform & Timeout", p2_d: "Character transformation with a timed duration and cooldown, handled on the server.",
@@ -297,19 +261,21 @@
       p4_t: "Untitled Zombie Game", p4_d: "Open-world TPS in development, team of 2, all built in 1 week: infected with per-limb health, guns with attachments and durability, synced weather and seasons, sound occlusion, and live config pushed to every server without restarts.",
       p5_t: "Roblox Demo 1", p5_d: "Gameplay systems demo.",
       p6_t: "Woven", p6_d: "Action RPG on Roblox with 500k+ visits. Channelers weave five elements into spells, Guardians fight with sword forms. Head of UX (UI kit, HUD and menus on PC and mobile), plus full-stack work on combat, saves and the economy.",
+      play: "Play", play_label: "Play {0} on Roblox",
       skills_title: "Skills", skills_sub: "What I work with.",
       sk_roblox: "Roblox", sk_workflow: "Workflow", sk_ai: "AI workflows", sk_other: "Beyond Roblox",
       contact_title: "Let's work together",
       contact_sub: "Open to full-time, part-time and commissions. Message me on Discord.",
-      copied: "Discord username copied: iamswan"
+      copied: "Discord username copied: iamswan",
+      search: "Search", stat_games: "Games", stat_videos: "Videos", stat_tz: "Time zone", watch: "Watch", close: "Close", no_results: "No results."
     },
     fr: {
       nav_exp: "Expérience", exp_title: "Expérience",
       exp_sub: "Ces deux dernières années, de nombreux studios et jeux m'ont fait confiance pour construire leurs idées et les rendre réalité. Voici les jeux sur lesquels j'ai travaillé et le rôle que j'y ai occupé.",
       nav_work: "Projets", nav_skills: "Compétences", nav_contact: "Contact",
-      status: "Disponible en télétravail", hi: "Salut, moi c'est",
+      status: "Disponible en télétravail",
       tagline: "Scripteur Roblox : je crée des systèmes de gameplay en Luau (combat, capacités, déplacements, données et UI). Basé en France (CET), en télétravail.",
-      see_work: "Voir mes projets", cv_btn: "Mon CV", cv_title: "CV", cv_sub: "Mon CV, aussi disponible en PDF.", cv_pdf: "Télécharger le PDF", cv_alt: "CV de Swan Sarli", discord_btn: "Discord : iamswan", server_btn: "Serveur Discord",
+      see_work: "Voir mes projets", cv_btn: "Mon CV", cv_title: "CV", cv_sub: "Mon CV sur une page. Cliquez dessus pour l'ouvrir en grand.", cv_pdf: "Télécharger le PDF", cv_open: "↗ Ouvrir en grand", cv_other: "English version", cv_k_format: "Format", cv_v_format: "PDF, A4, 1 page", cv_k_lang: "Langues", cv_alt: "CV de Swan Sarli", discord_btn: "Discord : iamswan", server_btn: "Serveur Discord",
       work_title: "Projets", work_sub: "Systèmes que j'ai scriptés. Cliquez sur une vidéo pour la lancer.",
       p1_t: "Système de vol", p1_d: "Vol libre avec caméra fluide et contrôles réactifs.",
       p2_t: "Transformation & durée limitée", p2_d: "Transformation du personnage avec durée et temps de recharge, gérés côté serveur.",
@@ -317,17 +283,31 @@
       p4_t: "Untitled Zombie Game", p4_d: "TPS en monde ouvert en développement, équipe de 2, le tout construit en 1 semaine : infectés avec santé par membre, armes avec accessoires et usure, météo et saisons synchronisées, occlusion du son, et configuration modifiable en direct sur tous les serveurs sans redémarrage.",
       p5_t: "Démo Roblox 1", p5_d: "Démo de systèmes de gameplay.",
       p6_t: "Woven", p6_d: "RPG d'action sur Roblox, plus de 500 000 visites. Les Channelers tissent cinq éléments en sorts, les Guardians combattent à l'épée. Responsable UX (kit UI, HUD et menus sur PC et mobile), et développement full-stack du combat, des sauvegardes et de l'économie.",
+      play: "Jouer", play_label: "Jouer à {0} sur Roblox",
       skills_title: "Compétences", skills_sub: "Mes outils.",
       sk_roblox: "Roblox", sk_workflow: "Méthodes", sk_ai: "Workflows IA", sk_other: "Hors Roblox",
       contact_title: "Travaillons ensemble",
       contact_sub: "Ouvert au temps plein, temps partiel et commissions. Contactez-moi sur Discord.",
-      copied: "Pseudo Discord copié : iamswan"
+      copied: "Pseudo Discord copié : iamswan",
+      search: "Rechercher", stat_games: "Jeux", stat_videos: "Vidéos", stat_tz: "Fuseau", watch: "Voir", close: "Fermer", no_results: "Aucun résultat."
     }
   };
 
+  const WOVEN_URL = "https://www.roblox.com/games/103140548975456/Woven";
+
+  // Work: yt = a video (opens the player), url + img = a live game (opens Roblox).
+  const WORK = [
+    { yt: "5cHxZ_Tkolc", key: "p4", tags: ["Luau", "Guns", "AI", "ProfileStore", "Live config"] },
+    { url: WOVEN_URL, img: "img/woven.png", key: "p6", tags: ["Luau", "UX", "Combat", "Saves", "Mobile"] },
+    { yt: "ZPrxGAZ1X_Y", key: "p1", tags: ["Luau", "Movement", "Camera"] },
+    { yt: "R74qpzbW0E0", key: "p2", tags: ["Luau", "Abilities", "Client/Server"] },
+    { yt: "GOf1Sea9o3Q", key: "p3", tags: ["Luau", "Abilities", "VFX"] },
+    { yt: "01Mcd13_6Ts", key: "p5", tags: ["Luau", "Gameplay"] }
+  ];
+
   const EXPERIENCE = [
     { game: "Untitled Zombie Game", en: "Developer, team of 2 (in development)", fr: "Développeur, équipe de 2 (en développement)" },
-    { game: "Woven", en: "Full-stack developer, head of UX", fr: "Développeur full-stack, responsable UX" },
+    { game: "Woven", url: WOVEN_URL, img: "img/woven.png", en: "Full-stack developer, head of UX", fr: "Développeur full-stack, responsable UX" },
     { game: "Inheritance", en: "Full-stack work and framework design (on break)", fr: "Développement full-stack et conception du framework (en pause)" },
     { game: "Rivrs", en: "Module developer, 4 months (French Roblox studio)", fr: "Développeur de modules, 4 mois (studio Roblox français)" },
     { game: "Alien Verse", en: "Former co-owner / head developer", fr: "Ancien co-propriétaire / développeur principal" },
@@ -342,56 +322,114 @@
     { game: "Ben 10 Infinity", en: "Former senior moderator", fr: "Ancien modérateur senior" },
     { game: "Solo Blox Leveling", en: "Tester", fr: "Testeur" }
   ];
-  function renderExperience() {
-    const list = document.getElementById("exp-list");
-    list.replaceChildren(...EXPERIENCE.map(e => {
-      const li = document.createElement("li");
-      li.className = "sticker";
-      const g = Object.assign(document.createElement("span"), { className: "game", textContent: e.game });
-      const r = Object.assign(document.createElement("span"), { className: "role", textContent: e[lang] });
-      li.append(g, r);
-      return li;
-    }));
+
+  const el = (tag, cls, text) => Object.assign(document.createElement(tag), { className: cls, textContent: text ?? "" });
+
+  // No game icons exist for the experience list: a stable colour and the initials stand in for them.
+  function iconColour(name) {
+    let h = 0;
+    for (const c of name) h = (h * 31 + c.charCodeAt(0)) % 360;
+    return `linear-gradient(135deg, hsl(${h} 55% 42%), hsl(${(h + 40) % 360} 60% 28%))`;
   }
+  const initials = name => name.split(/\s+/).filter(w => /^[A-Z]/i.test(w)).slice(0, 2).map(w => w[0].toUpperCase()).join("");
+
+  // A tile: a link to the game when it has a url, a button when onClick is given, plain otherwise.
+  function tile({ name, meta, img, text, url, onClick, pill }) {
+    const t = I18N[lang];
+    const d = el(url ? "a" : onClick ? "button" : "div", "tile");
+    if (url) {
+      Object.assign(d, { href: url, target: "_blank", rel: "noopener" });
+      d.classList.add("go", "link");
+      d.setAttribute("aria-label", t.play_label.replace("{0}", name));
+    } else if (onClick) {
+      d.type = "button";
+      d.classList.add("go");
+      d.addEventListener("click", onClick);
+    }
+    const thumb = el("div", "thumb", img ? "" : text);
+    if (img) thumb.append(Object.assign(document.createElement("img"), { src: img, alt: "", loading: "lazy" }));
+    else thumb.style.background = iconColour(name);
+    if (url) thumb.append(el("span", "pill roblox", "▶ " + t.play));
+    else if (pill) thumb.append(el("span", "pill", pill));
+    d.append(thumb, el("div", "name", name), el("div", "meta", meta));
+    d.dataset.search = (name + " " + meta).toLowerCase();
+    return d;
+  }
+
+  function renderWork() {
+    const t = I18N[lang];
+    document.getElementById("work-list").replaceChildren(...WORK.map(w => tile({
+      name: t[w.key + "_t"], meta: w.tags.join(" · "), url: w.url,
+      img: w.img || `https://i.ytimg.com/vi/${w.yt}/hqdefault.jpg`,
+      onClick: w.yt && (() => openGame(w)), pill: "▶ " + t.watch
+    })));
+  }
+
+  function renderExperience() {
+    document.getElementById("exp-list").replaceChildren(...EXPERIENCE.map(e => tile({
+      name: e.game, meta: e[lang], url: e.url, img: e.img, text: initials(e.game)
+    })));
+  }
+
+  const dialog = document.getElementById("game");
+  const player = document.getElementById("player");
+  function openGame(w) {
+    const t = I18N[lang];
+    // YouTube needs a referrer (error 153 without one); a page opened from disk (file://) never sends it.
+    if (location.protocol === "file:") return window.open(`https://www.youtube.com/watch?v=${w.yt}`, "_blank", "noopener");
+    const f = document.createElement("iframe");
+    f.referrerPolicy = "strict-origin-when-cross-origin";
+    f.src = `https://www.youtube-nocookie.com/embed/${w.yt}?autoplay=1&rel=0`;
+    f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    f.allowFullscreen = true;
+    f.title = t[w.key + "_t"];
+    player.replaceChildren(f);
+    document.getElementById("g-title").textContent = t[w.key + "_t"];
+    document.getElementById("g-desc").textContent = t[w.key + "_d"];
+    document.getElementById("g-tags").replaceChildren(...w.tags.map(x => el("span", "chip", x)));
+    dialog.showModal();
+  }
+  document.getElementById("g-close").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", e => { if (e.target === dialog) dialog.close(); });
+  dialog.addEventListener("close", () => player.replaceChildren()); // stops the video
+
+  const search = document.getElementById("search");
+  function applySearch() {
+    const q = search.value.trim().toLowerCase();
+    let shown = 0;
+    document.querySelectorAll("#work-list .tile, #exp-list .tile").forEach(t => {
+      t.hidden = q !== "" && !t.dataset.search.includes(q);
+      if (!t.hidden) shown++;
+    });
+    document.getElementById("no-results").hidden = shown > 0;
+  }
+  search.addEventListener("input", applySearch);
 
   let lang = localStorage.getItem("lang") || (navigator.language.startsWith("fr") ? "fr" : "en");
   function setLang(l) {
     lang = I18N[l] ? l : "en";
     localStorage.setItem("lang", lang);
     document.documentElement.lang = lang;
-    document.querySelectorAll("[data-i18n]").forEach(el => {
-      const s = I18N[lang][el.dataset.i18n];
-      if (s) el.textContent = s;
+    document.querySelectorAll("[data-i18n]").forEach(e => {
+      const s = I18N[lang][e.dataset.i18n];
+      if (s) e.textContent = s;
     });
+    search.placeholder = I18N[lang].search;
+    search.setAttribute("aria-label", I18N[lang].search);
     document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
     const cv = `cv/SwanSarliCV_${lang.toUpperCase()}`;
-    document.querySelector(".cv-pdf").href = cv + ".pdf";
+    document.querySelectorAll(".cv-pdf, .cv-open").forEach(a => a.href = cv + ".pdf");
+    document.querySelector(".cv-open").setAttribute("aria-label", I18N[lang].cv_open.replace("↗ ", "") + ": " + I18N[lang].cv_alt);
     Object.assign(document.querySelector(".cv-img"), { src: cv + ".png", alt: I18N[lang].cv_alt });
+    renderWork();
     renderExperience();
+    applySearch();
   }
   document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+  document.getElementById("cv-other").addEventListener("click", () => setLang(lang === "fr" ? "en" : "fr"));
+  document.getElementById("n-games").textContent = EXPERIENCE.length;
+  document.getElementById("n-videos").textContent = WORK.filter(w => w.yt).length;
   setLang(lang);
-
-  // Thumbnail first, iframe only on click: keeps the page fast with many videos.
-  document.querySelectorAll(".video[data-yt]").forEach(v => {
-    const id = v.dataset.yt;
-    v.innerHTML = `<img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy">`;
-    v.addEventListener("click", () => {
-      // YouTube needs a referrer (error 153 without one); a page opened from disk (file://) never sends it.
-      if (location.protocol === "file:") return window.open(`https://www.youtube.com/watch?v=${id}`, "_blank", "noopener");
-      const f = document.createElement("iframe");
-      f.referrerPolicy = "strict-origin-when-cross-origin";
-      f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
-      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
-      f.allowFullscreen = true;
-      f.title = v.getAttribute("aria-label");
-      const box = document.createElement("div");
-      box.className = "video";
-      box.style.cursor = "auto";
-      box.appendChild(f);
-      v.replaceWith(box);
-    });
-  });
 
   const toast = document.getElementById("toast");
   document.querySelectorAll(".copy-discord").forEach(b => b.addEventListener("click", async () => {
@@ -400,12 +438,6 @@
     toast.classList.add("show");
     setTimeout(() => toast.classList.remove("show"), 1800);
   }));
-
-  document.getElementById("theme-btn").addEventListener("click", () => {
-    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = next;
-    localStorage.setItem("theme", next);
-  });
 
   document.getElementById("year").textContent = new Date().getFullYear();
 </script>
