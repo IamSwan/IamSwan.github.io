@@ -17,7 +17,10 @@
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 "Inter", system-ui, sans-serif; }
+  /* Faint cats and pandas scattered over the page background. */
+  body { margin: 0; color: var(--text); font: 15px/1.5 "Inter", system-ui, sans-serif;
+    background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cg opacity='.07' font-size='22'%3E%3Ctext x='30' y='60' transform='rotate(-15 30 60)'%3E%F0%9F%90%88%3C/text%3E%3Ctext x='150' y='175' transform='rotate(12 150 175)'%3E%F0%9F%90%BC%3C/text%3E%3C/g%3E%3C/svg%3E"); }
+  h2[data-emo]::before { content: attr(data-emo); margin-right: .4em; }
   a { color: inherit; }
   button, input { font: inherit; color: inherit; }
 
@@ -111,7 +114,17 @@
     .cv-page { max-width: 400px; width: 100%; margin: 0 auto; }
   }
 
-  .contact { background: var(--surface); border-radius: 12px; padding: 24px; }
+  .contact { position: relative; background: var(--surface); border-radius: 12px; padding: 24px; }
+  /* A cat napping on the contact card. */
+  .nap { position: absolute; right: 36px; top: -27px; font-size: 2rem; line-height: 1; user-select: none; }
+  .nap i { position: absolute; left: 28px; top: -4px; font: 700 .8rem "Inter", sans-serif; color: var(--muted); font-style: normal; opacity: 0; animation: zz 3s ease-in infinite; }
+  .nap i + i { animation-delay: 1.5s; }
+  @keyframes zz { 0% { opacity: 0; transform: translate(0, 0) scale(.7); } 30% { opacity: 1; } 100% { opacity: 0; transform: translate(14px, -22px) scale(1.2); } }
+  .now { display: inline-flex; align-items: center; gap: 6px; background: var(--surface-2); border-radius: 999px; padding: 2px 12px; font-size: .85rem; font-weight: 600; margin: 0 0 10px; }
+  /* Konami code reward */
+  .rain { position: fixed; top: -48px; font-size: 2rem; pointer-events: none; z-index: 50; animation: fall linear forwards; }
+  @keyframes fall { to { transform: translateY(calc(100vh + 96px)) rotate(360deg); } }
+  footer .hint { cursor: help; }
 
   /* Game page popup */
   dialog { border: 0; padding: 0; border-radius: 12px; background: var(--surface); color: var(--text); width: min(900px, 94vw); }
@@ -151,7 +164,7 @@
 
   @media (max-width: 960px) { .top nav { display: none; } }
   @media (max-width: 520px) { .search { display: none; } .lang { margin-left: auto; } }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .tile .thumb, .rbadge .ic { transition: none; } .pet { animation: none; } .walk { display: none; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .tile .thumb, .rbadge .ic { transition: none; } .pet, .nap i { animation: none; } .walk { display: none; } }
 </style>
 </head>
 <body>
@@ -181,6 +194,7 @@
     <div class="avatar"><img src="https://cdn.discordapp.com/avatars/291463810449932298/5ecf715d514911b873328fa9fd734567.png?size=256" alt="Swan avatar"><span class="pet cat" aria-hidden="true">🐈</span><span class="pet panda" aria-hidden="true">🐼</span></div>
     <div class="info">
       <h1>Swan</h1>
+      <p class="now">🧟 <span data-i18n="now">Currently building Untitled Zombie Game</span></p>
       <p class="handle">@IamSwanDEV · <span class="status" data-i18n="status">Available for remote work</span></p>
       <div class="stats">
         <div><b id="n-games"></b><span data-i18n="stat_games">Games</span></div>
@@ -199,7 +213,7 @@
   <section id="about">
     <div class="about">
       <div>
-        <h2 data-i18n="about_title">Who am I?</h2>
+        <h2 data-emo="👋" data-i18n="about_title">Who am I?</h2>
         <p data-i18n="about_p">A motivated and passionate 4th-year junior, hungry for knowledge and eager to grow both personally and professionally.</p>
         <p class="wink" data-i18n="about_wink">(Written without ChatGPT, I swear.)</p>
         <p class="sub" data-i18n="about_more">Epitech student in Montpellier and co-founder of Nyskape Studio.</p>
@@ -212,13 +226,13 @@
   </section>
 
   <section id="work">
-    <div class="head"><h2 data-i18n="work_title">Work</h2></div>
+    <div class="head"><h2 data-emo="🎬" data-i18n="work_title">Work</h2></div>
     <p class="sub" data-i18n="work_sub">Systems I scripted. Click a video to play it.</p>
     <div class="tiles wide" id="work-list"></div>
   </section>
 
   <section id="experience">
-    <div class="head"><h2 data-i18n="exp_title">Experience</h2></div>
+    <div class="head"><h2 data-emo="🎮" data-i18n="exp_title">Experience</h2></div>
     <p class="sub" data-i18n="exp_sub">Over the last couple of years, many games and studios trusted me to help turn their ideas into reality. Here are the games I worked on and the role I held.</p>
     <div class="tiles square" id="exp-list"></div>
   </section>
@@ -226,7 +240,7 @@
   <p class="none" id="no-results" hidden data-i18n="no_results">No results.</p>
 
   <section id="skills">
-    <div class="head"><h2 data-i18n="skills_title">Skills</h2></div>
+    <div class="head"><h2 data-emo="🧰" data-i18n="skills_title">Skills</h2></div>
     <p class="sub" data-i18n="skills_sub">What I work with.</p>
     <div class="badges">
       <div class="badge"><h3 data-i18n="sk_roblox">Roblox</h3><div class="chips"><span class="chip">Luau</span><span class="chip">Knit</span><span class="chip">ProfileStore</span><span class="chip">Client/Server</span></div></div>
@@ -242,7 +256,7 @@
         <span class="pill" data-i18n="cv_open">↗ Open full size</span>
       </a>
       <div class="cv-info">
-        <h2 data-i18n="cv_title">CV</h2>
+        <h2 data-emo="📄" data-i18n="cv_title">CV</h2>
         <p class="sub" data-i18n="cv_sub">My resume on one page. Click it to open it full size.</p>
         <ul class="cv-facts">
           <li><b data-i18n="cv_k_format">Format</b><span data-i18n="cv_v_format">PDF, A4, 1 page</span></li>
@@ -258,7 +272,8 @@
 
   <section id="contact">
     <div class="contact">
-      <h2 data-i18n="contact_title">Let's work together</h2>
+      <span class="nap" aria-hidden="true">🐈<i>z</i><i>z</i></span>
+      <h2 data-emo="💌" data-i18n="contact_title">Let's work together</h2>
       <p class="sub" data-i18n="contact_sub">Open to full-time, part-time and commissions. Message me on Discord.</p>
       <div class="btns">
         <button class="btn primary copy-discord" type="button" data-i18n="discord_btn">Discord: iamswan</button>
@@ -269,7 +284,7 @@
   </section>
 </main>
 
-<footer>🐈 🐼 &copy; <span id="year"></span> Swan (IamSwanDEV)</footer>
+<footer><span class="hint" title="↑ ↑ ↓ ↓ ← → ← → B A">🐈 🐼</span> &copy; <span id="year"></span> Swan (IamSwanDEV)</footer>
 
 <dialog id="game">
   <div class="player" id="player"></div>
@@ -307,6 +322,7 @@
       contact_sub: "Open to full-time, part-time and commissions. Message me on Discord.",
       copied: "Discord username copied: iamswan",
       search: "Search", stat_games: "Games", stat_videos: "Videos", stat_tz: "Time zone", watch: "Watch", close: "Close", no_results: "No results.",
+      now: "Currently building Untitled Zombie Game", konami: "Achievement unlocked: cheat code! 🎮",
       nav_about: "About", about_title: "Who am I?", badges_title: "Badges", meow: "Meow! 🐈",
       about_p: "A motivated and passionate 4th-year junior, hungry for knowledge and eager to grow both personally and professionally.",
       about_wink: "(Written without ChatGPT, I swear.)",
@@ -333,6 +349,7 @@
       contact_sub: "Ouvert au temps plein, temps partiel et commissions. Contactez-moi sur Discord.",
       copied: "Pseudo Discord copié : iamswan",
       search: "Rechercher", stat_games: "Jeux", stat_videos: "Vidéos", stat_tz: "Fuseau", watch: "Voir", close: "Fermer", no_results: "Aucun résultat.",
+      now: "En train de créer Untitled Zombie Game", konami: "Succès débloqué : code de triche ! 🎮",
       nav_about: "À propos", about_title: "Qui suis-je ?", badges_title: "Badges", meow: "Miaou ! 🐈",
       about_p: "Un junior en 4ème année en quête de connaissances, motivé et passionné, avide d'enrichir mon expérience personnelle et professionnelle.",
       about_wink: "(Rédigé sans ChatGPT, promis.)",
@@ -512,6 +529,28 @@
     showToast(I18N[lang].copied);
   }));
   document.querySelector(".walker").addEventListener("click", () => showToast(I18N[lang].meow));
+
+  // Konami code: it rains cats and pandas.
+  const KONAMI = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
+  let typed = 0;
+  addEventListener("keydown", e => {
+    const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    typed = k === KONAMI[typed] ? typed + 1 : (k === KONAMI[0] ? 1 : 0);
+    if (typed < KONAMI.length) return;
+    typed = 0;
+    showToast(I18N[lang].konami);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    for (let i = 0; i < 40; i++) {
+      const s = el("span", "rain", Math.random() < .5 ? "🐈" : "🐼");
+      s.style.left = Math.random() * 100 + "vw";
+      s.style.animationDuration = 2 + Math.random() * 2.5 + "s";
+      s.style.animationDelay = Math.random() * 1.5 + "s";
+      s.addEventListener("animationend", () => s.remove());
+      document.body.append(s);
+    }
+  });
+
+  console.log("%cHi fellow dev 🐈🐼", "font: 700 16px Inter, sans-serif; color: #00b06f", "\nLike what you see? Message me on Discord: iamswan. (Psst: try the Konami code.)");
 
   document.getElementById("year").textContent = new Date().getFullYear();
 </script>
