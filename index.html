@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swan | Roblox Scripter</title>
+<meta name="description" content="Swan (IamSwanDEV) - Roblox scripter: Luau, Rojo, ProfileStore, Knit. Available for remote work.">
+<link rel="icon" href="https://cdn.discordapp.com/avatars/291463810449932298/5ecf715d514911b873328fa9fd734567.png?size=64">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #3a2b3b; --muted: #7b6577; --cream: #fff8f1;
+    --pink: #e0567c; --pink-soft: #ffd6e3; --blue-soft: #d9e7ff; --yellow-soft: #fff1c2; --mint-soft: #d6f5e3;
+    --line: #3a2b3b; --surface: #fff; --on-pink: #fff; --nav-bg: rgba(255,248,241,.85);
+    --page: linear-gradient(170deg, #fff4ec 0%, #ffeef5 40%, #eef4ff 100%);
+    --radius: 18px; --shadow: 4px 4px 0 var(--line); --border: 2px solid var(--line);
+  }
+  [data-theme="dark"] {
+    --ink: #f6eaf1; --muted: #b9a6b6; --line: #f6eaf1; --surface: #2a2030; --on-pink: #2a1020; --nav-bg: rgba(24,18,28,.85);
+    --pink: #ff6f96; --pink-soft: #5a2a3c; --blue-soft: #24345a; --yellow-soft: #45304f; --mint-soft: #1f4433;
+    --page: linear-gradient(170deg, #1d1522 0%, #22172a 40%, #151a2a 100%);
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; color: var(--ink); font: 17px/1.6 "Nunito", system-ui, sans-serif;
+    background: var(--page) fixed; transition: background-color .2s, color .2s;
+  }
+  h1, h2, h3, .brand { font-family: "Fredoka", "Nunito", system-ui, sans-serif; }
+  a { color: var(--pink); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; position: relative; }
+
+  /* Sticker look shared by buttons, cards and chips */
+  .sticker { background: var(--surface); border: var(--border); border-radius: var(--radius); box-shadow: var(--shadow); transition: transform .15s, box-shadow .15s; }
+  .sticker:hover { transform: translate(-2px, -2px) rotate(-.6deg); box-shadow: 6px 6px 0 var(--line); }
+
+  nav { position: sticky; top: 0; z-index: 10; background: var(--nav-bg); backdrop-filter: blur(8px); border-bottom: var(--border); }
+  nav .wrap { display: flex; align-items: center; gap: 20px; height: 62px; }
+  nav .brand { font-weight: 700; font-size: 1.3rem; color: var(--ink); margin-right: auto; text-decoration: none; }
+  nav a.link { color: var(--ink); font-weight: 700; text-decoration: none; }
+  nav a.link:hover { color: var(--pink); }
+  .lang { display: flex; border: var(--border); border-radius: 999px; overflow: hidden; background: var(--surface); }
+  .theme { background: var(--surface); border: var(--border); border-radius: 999px; width: 36px; height: 32px; cursor: pointer; font-size: 1rem; line-height: 1; padding: 0; }
+  .theme::before { content: "🌙"; }
+  [data-theme="dark"] .theme::before { content: "☀️"; }
+  .lang button { background: none; border: 0; color: var(--ink); padding: 3px 12px; cursor: pointer; font: 700 .85rem "Nunito", sans-serif; }
+  .lang button[aria-pressed="true"] { background: var(--pink); color: var(--on-pink); }
+
+  header { padding: 72px 0 56px; position: relative; overflow: hidden; }
+  .blob { position: absolute; border-radius: 50%; z-index: -1; }
+  header .wrap { display: flex; gap: 40px; align-items: center; flex-wrap: wrap; }
+  .avatar-box { position: relative; }
+  .avatar { width: 150px; height: 150px; border-radius: 28px; border: 3px solid var(--line); box-shadow: 6px 6px 0 var(--line); transform: rotate(-4deg); display: block; background: var(--surface); }
+  .pet { position: absolute; font-size: 2rem; animation: bob 2.4s ease-in-out infinite; }
+  .pet.cat { right: -18px; top: -16px; }
+  .pet.panda { left: -16px; bottom: -14px; animation-delay: -1.2s; }
+  @keyframes bob { 50% { transform: translateY(-6px) rotate(6deg); } }
+  h1 { font-size: clamp(2.4rem, 6vw, 3.6rem); margin: 0 0 6px; line-height: 1.05; font-weight: 700; }
+  h1 em { font-style: normal; color: var(--pink); }
+  .tagline { color: var(--muted); font-size: 1.12rem; margin: 0 0 20px; max-width: 560px; }
+  .status { display: inline-flex; align-items: center; gap: 8px; padding: 3px 14px; font-weight: 700; font-size: .9rem; margin-bottom: 16px; border-radius: 999px; }
+  .status::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #2ecc71; border: 2px solid var(--line); }
+  .btns { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 14px; font: 700 1rem "Nunito", sans-serif; color: var(--ink); cursor: pointer; text-decoration: none; }
+  .btn.primary { background: var(--pink); color: var(--on-pink); }
+
+  section { padding: 52px 0; scroll-margin-top: 40px; }
+  h2 { font-size: 2rem; margin: 0 0 6px; display: inline-flex; align-items: center; gap: 10px; }
+  h2 .label { background: linear-gradient(transparent 60%, var(--pink-soft) 60%); padding: 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 28px; max-width: 760px; }
+
+  .exp { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .exp li { padding: 14px 18px; }
+  .exp .game { font: 600 1.08rem "Fredoka", sans-serif; display: block; }
+  .exp .role { color: var(--muted); font-size: .94rem; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+  .card { overflow: hidden; display: flex; flex-direction: column; }
+  .video { position: relative; aspect-ratio: 16/9; background: #000; cursor: pointer; border: 0; border-bottom: var(--border); padding: 0; width: 100%; display: block; }
+  .video img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .video::after { content: ""; position: absolute; inset: 0; margin: auto; width: 60px; height: 60px; border-radius: 50%; border: 2px solid var(--line); box-shadow: 3px 3px 0 var(--line); background: var(--pink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M8 5v14l11-7z'/%3E%3C/svg%3E") 55% 50%/30px no-repeat; transition: transform .15s; }
+  .video:hover::after { transform: scale(1.1); }
+  .video:has(iframe)::after { display: none; }
+  .video iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .card .body { padding: 14px 18px 18px; }
+  .card h3 { margin: 0 0 4px; font-size: 1.2rem; font-weight: 600; }
+  .card p { margin: 0 0 12px; color: var(--muted); font-size: .95rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { background: var(--yellow-soft); border: 1.5px solid var(--line); font-size: .78rem; font-weight: 700; padding: 1px 10px; border-radius: 999px; }
+
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .skill { padding: 18px 20px; }
+  .skill:nth-child(1) { background: var(--pink-soft); }
+  .skill:nth-child(2) { background: var(--blue-soft); }
+  .skill:nth-child(3) { background: var(--mint-soft); }
+  .skill h3 { margin: 0 0 10px; font-size: 1.15rem; font-weight: 600; }
+  .skill .tag { background: var(--surface); }
+
+  .contact { background: var(--yellow-soft); padding: 40px 24px; text-align: center; }
+  .contact:hover { transform: none; box-shadow: var(--shadow); }
+  .contact h2 { justify-content: center; }
+  .contact .btns { justify-content: center; margin-top: 22px; }
+
+  .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--pink); color: var(--on-pink); padding: 8px 18px; border-radius: 12px; font-weight: 700; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  .toast.show { opacity: 1; }
+
+  footer { color: var(--muted); text-align: center; padding: 24px 0 48px; font-size: .9rem; }
+
+  nav .brand, .lang, .theme { white-space: nowrap; flex-shrink: 0; }
+  @media (max-width: 860px) { nav a.link { display: none; } }
+  @media (max-width: 600px) { header { padding: 48px 0 32px; } }
+  @media (prefers-reduced-motion: reduce) { .pet { animation: none; } .sticker, .video::after { transition: none; } }
+</style>
+<script>
+  // Set the theme before first paint so dark mode doesn't flash light.
+  document.documentElement.dataset.theme = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+</script>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#">Swan 🐈</a>
+    <a class="link" href="#experience" data-i18n="nav_exp">Experience</a>
+    <a class="link" href="#work" data-i18n="nav_work">Work</a>
+    <a class="link" href="#skills" data-i18n="nav_skills">Skills</a>
+    <a class="link" href="#contact" data-i18n="nav_contact">Contact</a>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="fr">FR</button>
+    </div>
+    <button class="theme" type="button" id="theme-btn" aria-label="Toggle dark theme"></button>
+  </div>
+</nav>
+
+<header>
+  <div class="blob" style="width:340px;height:340px;background:var(--pink-soft);left:-120px;top:-120px"></div>
+  <div class="blob" style="width:260px;height:260px;background:var(--blue-soft);right:-60px;bottom:-90px"></div>
+  <div class="blob" style="width:120px;height:120px;background:var(--yellow-soft);right:28%;top:30px"></div>
+  <div class="wrap">
+    <div class="avatar-box">
+      <img class="avatar" src="https://cdn.discordapp.com/avatars/291463810449932298/5ecf715d514911b873328fa9fd734567.png?size=256" alt="Swan avatar">
+      <span class="pet cat" aria-hidden="true">🐈</span>
+      <span class="pet panda" aria-hidden="true">🐼</span>
+    </div>
+    <div>
+      <div class="status sticker" data-i18n="status">Available for remote work</div>
+      <h1><span data-i18n="hi">Hi, I'm</span> <em>Swan</em></h1>
+      <p class="tagline" data-i18n="tagline">Roblox scripter building gameplay systems in Luau: combat, abilities, movement, data and UI. Based in France (CET), working remotely.</p>
+      <div class="btns">
+        <a class="btn primary sticker" href="#work" data-i18n="see_work">See my work</a>
+        <button class="btn sticker copy-discord" type="button" data-i18n="discord_btn">Discord: iamswan</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="experience">
+    <div class="wrap">
+      <h2><span aria-hidden="true">🎮</span><span class="label" data-i18n="exp_title">Experience</span></h2>
+      <p class="sub" data-i18n="exp_sub">Over the last couple of years, many games and studios trusted me to help turn their ideas into reality. Here are the games I worked on and the role I held.</p>
+      <ul class="exp" id="exp-list"></ul>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <h2><span aria-hidden="true">🎬</span><span class="label" data-i18n="work_title">Work</span></h2>
+      <p class="sub" data-i18n="work_sub">Systems I scripted. Click a video to play it.</p>
+      <div class="grid">
+        <!-- TODO(Swan): edit each project's text and tags in the I18N table below (p1..p5). -->
+        <article class="card sticker">
+          <button class="video" type="button" data-yt="ZPrxGAZ1X_Y" aria-label="Play Fly System"></button>
+          <div class="body">
+            <h3 data-i18n="p1_t">Fly System</h3>
+            <p data-i18n="p1_d">Free-flight movement with smooth camera follow and responsive controls.</p>
+            <div class="tags"><span class="tag">Luau</span><span class="tag">Movement</span><span class="tag">Camera</span></div>
+          </div>
+        </article>
+        <article class="card sticker">
+          <button class="video" type="button" data-yt="R74qpzbW0E0" aria-label="Play Transform and Timeout"></button>
+          <div class="body">
+            <h3 data-i18n="p2_t">Transform &amp; Timeout</h3>
+            <p data-i18n="p2_d">Character transformation with a timed duration and cooldown, handled on the server.</p>
+            <div class="tags"><span class="tag">Luau</span><span class="tag">Abilities</span><span class="tag">Client/Server</span></div>
+          </div>
+        </article>
+        <article class="card sticker">
+          <button class="video" type="button" data-yt="GOf1Sea9o3Q" aria-label="Play Ben 10 Demo"></button>
+          <div class="body">
+            <h3 data-i18n="p3_t">Ben 10 Demo</h3>
+            <p data-i18n="p3_d">Alien transformation gameplay demo: form switching, abilities and effects.</p>
+            <div class="tags"><span class="tag">Luau</span><span class="tag">Abilities</span><span class="tag">VFX</span></div>
+          </div>
+        </article>
+        <article class="card sticker">
+          <button class="video" type="button" data-yt="5cHxZ_Tkolc" aria-label="Play UZG Demo"></button>
+          <div class="body">
+            <h3 data-i18n="p4_t">UZG Demo</h3>
+            <p data-i18n="p4_d">Gameplay systems demo.</p>
+            <div class="tags"><span class="tag">Luau</span><span class="tag">Gameplay</span></div>
+          </div>
+        </article>
+        <article class="card sticker">
+          <button class="video" type="button" data-yt="01Mcd13_6Ts" aria-label="Play Roblox Demo 1"></button>
+          <div class="body">
+            <h3 data-i18n="p5_t">Roblox Demo 1</h3>
+            <p data-i18n="p5_d">Gameplay systems demo.</p>
+            <div class="tags"><span class="tag">Luau</span><span class="tag">Gameplay</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <h2><span aria-hidden="true">🧰</span><span class="label" data-i18n="skills_title">Skills</span></h2>
+      <p class="sub" data-i18n="skills_sub">What I work with.</p>
+      <div class="skills">
+        <div class="skill sticker">
+          <h3 data-i18n="sk_roblox">Roblox</h3>
+          <div class="tags"><span class="tag">Luau</span><span class="tag">Knit</span><span class="tag">ProfileStore</span><span class="tag">Client/Server</span></div>
+        </div>
+        <div class="skill sticker">
+          <h3 data-i18n="sk_workflow">Workflow</h3>
+          <div class="tags"><span class="tag">Rojo</span><span class="tag">Git</span><span class="tag" data-i18n="sk_ai">AI workflows</span></div>
+        </div>
+        <div class="skill sticker">
+          <h3 data-i18n="sk_other">Beyond Roblox</h3>
+          <div class="tags"><span class="tag">C / C++</span><span class="tag">Unreal Engine 5</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact sticker">
+        <h2><span aria-hidden="true">💌</span><span data-i18n="contact_title">Let's work together</span></h2>
+        <p class="sub" style="margin:0 auto" data-i18n="contact_sub">Open to full-time, part-time and commissions. Message me on Discord.</p>
+        <div class="btns">
+          <button class="btn primary sticker copy-discord" type="button" data-i18n="discord_btn">Discord: iamswan</button>
+          <a class="btn sticker" href="https://www.roblox.com/search/users?keyword=IamSwanDEV" target="_blank" rel="noopener">Roblox: @IamSwanDEV</a>
+          <a class="btn sticker" href="https://discord.gg/9F7uvR3Taz" target="_blank" rel="noopener" data-i18n="server_btn">Discord server</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>🐈 🐼 &copy; <span id="year"></span> Swan (IamSwanDEV)</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+  const I18N = {
+    en: {
+      nav_exp: "Experience", exp_title: "Experience",
+      exp_sub: "Over the last couple of years, many games and studios trusted me to help turn their ideas into reality. Here are the games I worked on and the role I held.",
+      nav_work: "Work", nav_skills: "Skills", nav_contact: "Contact",
+      status: "Available for remote work", hi: "Hi, I'm",
+      tagline: "Roblox scripter building gameplay systems in Luau: combat, abilities, movement, data and UI. Based in France (CET), working remotely.",
+      see_work: "See my work", discord_btn: "Discord: iamswan", server_btn: "Discord server",
+      work_title: "Work", work_sub: "Systems I scripted. Click a video to play it.",
+      p1_t: "Fly System", p1_d: "Free-flight movement with smooth camera follow and responsive controls.",
+      p2_t: "Transform & Timeout", p2_d: "Character transformation with a timed duration and cooldown, handled on the server.",
+      p3_t: "Ben 10 Demo", p3_d: "Alien transformation gameplay demo: form switching, abilities and effects.",
+      p4_t: "UZG Demo", p4_d: "Gameplay systems demo.",
+      p5_t: "Roblox Demo 1", p5_d: "Gameplay systems demo.",
+      skills_title: "Skills", skills_sub: "What I work with.",
+      sk_roblox: "Roblox", sk_workflow: "Workflow", sk_ai: "AI workflows", sk_other: "Beyond Roblox",
+      contact_title: "Let's work together",
+      contact_sub: "Open to full-time, part-time and commissions. Message me on Discord.",
+      copied: "Discord username copied: iamswan"
+    },
+    fr: {
+      nav_exp: "Expérience", exp_title: "Expérience",
+      exp_sub: "Ces deux dernières années, de nombreux studios et jeux m'ont fait confiance pour construire leurs idées et les rendre réalité. Voici les jeux sur lesquels j'ai travaillé et le rôle que j'y ai occupé.",
+      nav_work: "Projets", nav_skills: "Compétences", nav_contact: "Contact",
+      status: "Disponible en télétravail", hi: "Salut, moi c'est",
+      tagline: "Scripteur Roblox : je crée des systèmes de gameplay en Luau (combat, capacités, déplacements, données et UI). Basé en France (CET), en télétravail.",
+      see_work: "Voir mes projets", discord_btn: "Discord : iamswan", server_btn: "Serveur Discord",
+      work_title: "Projets", work_sub: "Systèmes que j'ai scriptés. Cliquez sur une vidéo pour la lancer.",
+      p1_t: "Système de vol", p1_d: "Vol libre avec caméra fluide et contrôles réactifs.",
+      p2_t: "Transformation & durée limitée", p2_d: "Transformation du personnage avec durée et temps de recharge, gérés côté serveur.",
+      p3_t: "Démo Ben 10", p3_d: "Démo de transformations : changement de forme, capacités et effets.",
+      p4_t: "Démo UZG", p4_d: "Démo de systèmes de gameplay.",
+      p5_t: "Démo Roblox 1", p5_d: "Démo de systèmes de gameplay.",
+      skills_title: "Compétences", skills_sub: "Mes outils.",
+      sk_roblox: "Roblox", sk_workflow: "Méthodes", sk_ai: "Workflows IA", sk_other: "Hors Roblox",
+      contact_title: "Travaillons ensemble",
+      contact_sub: "Ouvert au temps plein, temps partiel et commissions. Contactez-moi sur Discord.",
+      copied: "Pseudo Discord copié : iamswan"
+    }
+  };
+
+  const EXPERIENCE = [
+    { game: "Woven", en: "Full-stack developer, head of UX", fr: "Développeur full-stack, responsable UX" },
+    { game: "Inheritance", en: "Full-stack work and framework design (on break)", fr: "Développement full-stack et conception du framework (en pause)" },
+    { game: "Rivrs", en: "Module developer, 4 months (French Roblox studio)", fr: "Développeur de modules, 4 mois (studio Roblox français)" },
+    { game: "Alien Verse", en: "Former co-owner / head developer", fr: "Ancien co-propriétaire / développeur principal" },
+    { game: "Transformers War Forged", en: "Main scripter", fr: "Scripteur principal" },
+    { game: "Tempest Online", en: "Developer / scripter", fr: "Développeur / scripteur" },
+    { game: "Alien Species Documentation", en: "Former head developer / scripter", fr: "Ancien développeur principal / scripteur" },
+    { game: "Ben 10 Ultimate Showdown", en: "Former commission developer / game designer", fr: "Ancien développeur sur commission / game designer" },
+    { game: "Attack On Titans: Dead On Arrival", en: "Former developer", fr: "Ancien développeur" },
+    { game: "Grand Leveling", en: "Former developer", fr: "Ancien développeur" },
+    { game: "Mandalore's Legacy", en: "Former developer (project abandoned by the owner)", fr: "Ancien développeur (projet abandonné par le propriétaire)" },
+    { game: "Fracture", en: "Solo indie Roblox game (scrapped)", fr: "Jeu Roblox indépendant en solo (abandonné)" },
+    { game: "Ben 10 Infinity", en: "Former senior moderator", fr: "Ancien modérateur senior" },
+    { game: "Solo Blox Leveling", en: "Tester", fr: "Testeur" }
+  ];
+  function renderExperience() {
+    const list = document.getElementById("exp-list");
+    list.replaceChildren(...EXPERIENCE.map(e => {
+      const li = document.createElement("li");
+      li.className = "sticker";
+      const g = Object.assign(document.createElement("span"), { className: "game", textContent: e.game });
+      const r = Object.assign(document.createElement("span"), { className: "role", textContent: e[lang] });
+      li.append(g, r);
+      return li;
+    }));
+  }
+
+  let lang = localStorage.getItem("lang") || (navigator.language.startsWith("fr") ? "fr" : "en");
+  function setLang(l) {
+    lang = I18N[l] ? l : "en";
+    localStorage.setItem("lang", lang);
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const s = I18N[lang][el.dataset.i18n];
+      if (s) el.textContent = s;
+    });
+    document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+    renderExperience();
+  }
+  document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+  setLang(lang);
+
+  // Thumbnail first, iframe only on click: keeps the page fast with many videos.
+  document.querySelectorAll(".video").forEach(v => {
+    const id = v.dataset.yt;
+    v.innerHTML = `<img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy">`;
+    v.addEventListener("click", () => {
+      // YouTube needs a referrer (error 153 without one); a page opened from disk (file://) never sends it.
+      if (location.protocol === "file:") return window.open(`https://www.youtube.com/watch?v=${id}`, "_blank", "noopener");
+      const f = document.createElement("iframe");
+      f.referrerPolicy = "strict-origin-when-cross-origin";
+      f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      f.allowFullscreen = true;
+      f.title = v.getAttribute("aria-label");
+      const box = document.createElement("div");
+      box.className = "video";
+      box.style.cursor = "auto";
+      box.appendChild(f);
+      v.replaceWith(box);
+    });
+  });
+
+  const toast = document.getElementById("toast");
+  document.querySelectorAll(".copy-discord").forEach(b => b.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText("iamswan"); } catch {}
+    toast.textContent = I18N[lang].copied;
+    toast.classList.add("show");
+    setTimeout(() => toast.classList.remove("show"), 1800);
+  }));
+
+  document.getElementById("theme-btn").addEventListener("click", () => {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem("theme", next);
+  });
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
