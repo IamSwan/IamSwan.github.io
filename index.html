@@ -99,6 +99,11 @@
   .skill h3 { margin: 0 0 10px; font-size: 1.15rem; font-weight: 600; }
   .skill .tag { background: var(--surface); }
 
+  .cv { max-width: 640px; margin: 0 auto; overflow: hidden; }
+  .cv:hover { transform: none; box-shadow: var(--shadow); }
+  .cv img { display: block; width: 100%; height: auto; }
+  .cv-actions { display: flex; justify-content: center; margin-top: 20px; }
+
   .contact { background: var(--yellow-soft); padding: 40px 24px; text-align: center; }
   .contact:hover { transform: none; box-shadow: var(--shadow); }
   .contact h2 { justify-content: center; }
@@ -127,6 +132,7 @@
     <a class="link" href="#experience" data-i18n="nav_exp">Experience</a>
     <a class="link" href="#work" data-i18n="nav_work">Work</a>
     <a class="link" href="#skills" data-i18n="nav_skills">Skills</a>
+    <a class="link" href="#cv" data-i18n="cv_title">CV</a>
     <a class="link" href="#contact" data-i18n="nav_contact">Contact</a>
     <div class="lang" role="group" aria-label="Language">
       <button type="button" data-lang="en">EN</button>
@@ -152,7 +158,7 @@
       <p class="tagline" data-i18n="tagline">Roblox scripter building gameplay systems in Luau: combat, abilities, movement, data and UI. Based in France (CET), working remotely.</p>
       <div class="btns">
         <a class="btn primary sticker" href="#work" data-i18n="see_work">See my work</a>
-        <a class="btn sticker cv-link" href="cv/SwanSarliCV_EN.pdf" target="_blank" rel="noopener" data-i18n="cv_btn">My CV</a>
+        <a class="btn sticker" href="#cv" data-i18n="cv_btn">My CV</a>
         <button class="btn sticker copy-discord" type="button" data-i18n="discord_btn">Discord: iamswan</button>
       </div>
     </div>
@@ -239,6 +245,15 @@
     </div>
   </section>
 
+  <section id="cv">
+    <div class="wrap">
+      <h2><span aria-hidden="true">📄</span><span class="label" data-i18n="cv_title">CV</span></h2>
+      <p class="sub" data-i18n="cv_sub">My resume, also available as a PDF.</p>
+      <div class="cv sticker"><img class="cv-img" src="cv/SwanSarliCV_EN.png" width="1588" height="2246" loading="lazy" alt="Swan Sarli's CV"></div>
+      <div class="cv-actions"><a class="btn primary sticker cv-pdf" href="cv/SwanSarliCV_EN.pdf" target="_blank" rel="noopener" data-i18n="cv_pdf">Download PDF</a></div>
+    </div>
+  </section>
+
   <section id="contact">
     <div class="wrap">
       <div class="contact sticker">
@@ -246,7 +261,7 @@
         <p class="sub" style="margin:0 auto" data-i18n="contact_sub">Open to full-time, part-time and commissions. Message me on Discord.</p>
         <div class="btns">
           <button class="btn primary sticker copy-discord" type="button" data-i18n="discord_btn">Discord: iamswan</button>
-          <a class="btn sticker cv-link" href="cv/SwanSarliCV_EN.pdf" target="_blank" rel="noopener" data-i18n="cv_btn">My CV</a>
+          <a class="btn sticker" href="#cv" data-i18n="cv_btn">My CV</a>
           <a class="btn sticker" href="https://www.roblox.com/search/users?keyword=IamSwanDEV" target="_blank" rel="noopener">Roblox: @IamSwanDEV</a>
           <a class="btn sticker" href="https://discord.gg/9F7uvR3Taz" target="_blank" rel="noopener" data-i18n="server_btn">Discord server</a>
         </div>
@@ -266,7 +281,7 @@
       nav_work: "Work", nav_skills: "Skills", nav_contact: "Contact",
       status: "Available for remote work", hi: "Hi, I'm",
       tagline: "Roblox scripter building gameplay systems in Luau: combat, abilities, movement, data and UI. Based in France (CET), working remotely.",
-      see_work: "See my work", cv_btn: "My CV", discord_btn: "Discord: iamswan", server_btn: "Discord server",
+      see_work: "See my work", cv_btn: "My CV", cv_title: "CV", cv_sub: "My resume, also available as a PDF.", cv_pdf: "Download PDF", cv_alt: "Swan Sarli's CV", discord_btn: "Discord: iamswan", server_btn: "Discord server",
       work_title: "Work", work_sub: "Systems I scripted. Click a video to play it.",
       p1_t: "Fly System", p1_d: "Free-flight movement with smooth camera follow and responsive controls.",
       p2_t: "Transform & Timeout", p2_d: "Character transformation with a timed duration and cooldown, handled on the server.",
@@ -285,7 +300,7 @@
       nav_work: "Projets", nav_skills: "Compétences", nav_contact: "Contact",
       status: "Disponible en télétravail", hi: "Salut, moi c'est",
       tagline: "Scripteur Roblox : je crée des systèmes de gameplay en Luau (combat, capacités, déplacements, données et UI). Basé en France (CET), en télétravail.",
-      see_work: "Voir mes projets", cv_btn: "Mon CV", discord_btn: "Discord : iamswan", server_btn: "Serveur Discord",
+      see_work: "Voir mes projets", cv_btn: "Mon CV", cv_title: "CV", cv_sub: "Mon CV, aussi disponible en PDF.", cv_pdf: "Télécharger le PDF", cv_alt: "CV de Swan Sarli", discord_btn: "Discord : iamswan", server_btn: "Serveur Discord",
       work_title: "Projets", work_sub: "Systèmes que j'ai scriptés. Cliquez sur une vidéo pour la lancer.",
       p1_t: "Système de vol", p1_d: "Vol libre avec caméra fluide et contrôles réactifs.",
       p2_t: "Transformation & durée limitée", p2_d: "Transformation du personnage avec durée et temps de recharge, gérés côté serveur.",
@@ -339,7 +354,9 @@
       if (s) el.textContent = s;
     });
     document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
-    document.querySelectorAll(".cv-link").forEach(a => a.href = `cv/SwanSarliCV_${lang.toUpperCase()}.pdf`);
+    const cv = `cv/SwanSarliCV_${lang.toUpperCase()}`;
+    document.querySelector(".cv-pdf").href = cv + ".pdf";
+    Object.assign(document.querySelector(".cv-img"), { src: cv + ".png", alt: I18N[lang].cv_alt });
     renderExperience();
   }
   document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
