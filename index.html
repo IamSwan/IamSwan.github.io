@@ -37,6 +37,12 @@
   .search input:focus { border-color: var(--text); }
   .search::before { content: ""; position: absolute; left: 11px; top: 50%; width: 15px; height: 15px; transform: translateY(-50%); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23bdbebe' stroke-width='2.5'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E") center/contain no-repeat; }
   .lang { display: flex; background: var(--surface); border-radius: var(--radius); padding: 3px; flex-shrink: 0; }
+  /* People on the site right now, like a Roblox "playing" count */
+  .live { display: flex; align-items: center; gap: 6px; background: var(--surface); border-radius: 999px; padding: 4px 12px; font-size: .85rem; color: var(--muted); white-space: nowrap; flex-shrink: 0; }
+  .live[hidden] { display: none; }
+  .live b { color: var(--text); }
+  .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 0 rgba(0,176,111,.6); animation: ping 2s ease-out infinite; }
+  @keyframes ping { 70%, 100% { box-shadow: 0 0 0 7px rgba(0,176,111,0); } }
   .lang button { background: none; border: 0; padding: 3px 10px; border-radius: 6px; cursor: pointer; font-weight: 700; font-size: .85rem; }
   .lang button[aria-pressed="true"] { background: var(--surface-2); }
 
@@ -164,7 +170,7 @@
 
   @media (max-width: 960px) { .top nav { display: none; } }
   @media (max-width: 520px) { .search { display: none; } .lang { margin-left: auto; } }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .tile .thumb, .rbadge .ic { transition: none; } .pet, .nap i { animation: none; } .walk { display: none; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .tile .thumb, .rbadge .ic { transition: none; } .pet, .nap i, .live-dot { animation: none; } .walk { display: none; } }
 </style>
 </head>
 <body>
@@ -185,6 +191,7 @@
       <button type="button" data-lang="en">EN</button>
       <button type="button" data-lang="fr">FR</button>
     </div>
+    <div class="live" id="live" hidden role="status"><span class="live-dot" aria-hidden="true"></span><b id="live-n"></b> <span data-i18n="online">online</span></div>
   </div>
   <div class="walk" aria-hidden="true"><button class="walker" type="button" tabindex="-1">🐈</button></div>
 </div>
@@ -322,7 +329,7 @@
       contact_sub: "Open to full-time, part-time and commissions. Message me on Discord.",
       copied: "Discord username copied: iamswan",
       search: "Search", stat_games: "Games", stat_videos: "Videos", stat_tz: "Time zone", watch: "Watch", close: "Close", no_results: "No results.",
-      now: "Currently building Untitled Zombie Game", konami: "Achievement unlocked: cheat code! 🎮",
+      online: "online", now: "Currently building Untitled Zombie Game", konami: "Achievement unlocked: cheat code! 🎮",
       nav_about: "About", about_title: "Who am I?", badges_title: "Badges", meow: "Meow! 🐈",
       about_p: "A motivated and passionate 4th-year junior, hungry for knowledge and eager to grow both personally and professionally.",
       about_wink: "(Written without ChatGPT, I swear.)",
@@ -349,7 +356,7 @@
       contact_sub: "Ouvert au temps plein, temps partiel et commissions. Contactez-moi sur Discord.",
       copied: "Pseudo Discord copié : iamswan",
       search: "Rechercher", stat_games: "Jeux", stat_videos: "Vidéos", stat_tz: "Fuseau", watch: "Voir", close: "Fermer", no_results: "Aucun résultat.",
-      now: "En train de créer Untitled Zombie Game", konami: "Succès débloqué : code de triche ! 🎮",
+      online: "en ligne", now: "En train de créer Untitled Zombie Game", konami: "Succès débloqué : code de triche ! 🎮",
       nav_about: "À propos", about_title: "Qui suis-je ?", badges_title: "Badges", meow: "Miaou ! 🐈",
       about_p: "Un junior en 4ème année en quête de connaissances, motivé et passionné, avide d'enrichir mon expérience personnelle et professionnelle.",
       about_wink: "(Rédigé sans ChatGPT, promis.)",
@@ -550,6 +557,23 @@
       document.body.append(s);
     }
   });
+
+  // Live visitors: every open tab joins one Supabase Realtime presence channel; the count is its member list.
+  // The publishable (anon) key is meant to be public; it only grants what the project allows anonymous users.
+  const LIVE = { url: "https://xrgtrtngqvgoawxiisjj.supabase.co", key: "sb_publishable_QPjEt-IVEd96snhxLhIZRQ_b19d0jNq" };
+  if (!LIVE.url.startsWith("__")) {
+    const s = document.createElement("script");
+    s.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
+    s.onload = () => {
+      const sb = window.supabase.createClient(LIVE.url, LIVE.key);
+      const ch = sb.channel("portfolio-visitors", { config: { presence: { key: crypto.randomUUID() } } });
+      ch.on("presence", { event: "sync" }, () => {
+        document.getElementById("live-n").textContent = Object.keys(ch.presenceState()).length;
+        document.getElementById("live").hidden = false;
+      }).subscribe(status => { if (status === "SUBSCRIBED") ch.track({}); });
+    };
+    document.head.append(s);
+  }
 
   console.log("%cHi fellow dev 🐈🐼", "font: 700 16px Inter, sans-serif; color: #00b06f", "\nLike what you see? Message me on Discord: iamswan. (Psst: try the Konami code.)");
 
