@@ -3,9 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Swan | Roblox Scripter</title>
-<meta name="description" content="Swan (IamSwanDEV) - Roblox scripter: Luau, Rojo, ProfileStore, Knit. Available for remote work.">
-<link rel="icon" href="https://cdn.discordapp.com/avatars/291463810449932298/5ecf715d514911b873328fa9fd734567.png?size=64">
+<title>Swan (IamSwanDEV) | Roblox Developer & Scripter Portfolio</title>
+<meta name="description" content="Swan (IamSwanDEV), Roblox developer and scripter. Gameplay systems in Luau: combat, abilities, movement, data and UI. Head of UX on Woven (500k+ visits). Available for remote work.">
+<link rel="canonical" href="https://iamswan.github.io/">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://iamswan.github.io/">
+<meta property="og:title" content="Swan (IamSwanDEV) | Roblox Developer & Scripter">
+<meta property="og:description" content="Roblox developer and scripter building gameplay systems in Luau. Available for remote work.">
+<meta property="og:image" content="https://iamswan.github.io/img/avatar.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Swan Sarli",
+  "alternateName": ["Swan", "IamSwanDEV", "IamSwan"],
+  "jobTitle": "Roblox Developer",
+  "description": "Roblox developer and scripter building gameplay systems in Luau.",
+  "url": "https://iamswan.github.io/",
+  "image": "https://iamswan.github.io/img/avatar.png",
+  "knowsAbout": ["Roblox", "Roblox Studio", "Luau", "Lua", "Rojo", "Knit", "ProfileStore", "Game development", "Unreal Engine 5", "C++"],
+  "alumniOf": { "@type": "CollegeOrUniversity", "name": "Epitech" },
+  "sameAs": [
+    "https://www.roblox.com/users/360577794",
+    "https://www.linkedin.com/in/swan-sarli-a3211b271/",
+    "https://github.com/IamSwan"
+  ]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -62,6 +88,7 @@
   .avatar::after { content: ""; position: absolute; right: 8px; bottom: 8px; width: 20px; height: 20px; border-radius: 50%; background: var(--green); border: 4px solid var(--surface); }
   .profile .info { flex: 1; min-width: min(260px, 100%); }
   h1 { font-size: 2rem; font-weight: 800; margin: 0; line-height: 1.15; }
+  h1 .role { display: block; font-size: .55em; font-weight: 600; color: var(--muted); }
   .handle { color: var(--muted); margin: 0 0 10px; }
   .stats { display: flex; gap: 22px; margin: 0 0 10px; flex-wrap: wrap; }
   .stats b { display: block; font-size: 1.1rem; }
@@ -190,7 +217,7 @@
 
 <div class="top">
   <div class="in">
-    <a class="brand" href="#"><img src="https://cdn.discordapp.com/avatars/291463810449932298/5ecf715d514911b873328fa9fd734567.png?size=64" alt=""><span>Swan</span></a>
+    <a class="brand" href="#"><img src="img/favicon.png" alt=""><span>Swan</span></a>
     <nav>
       <a href="#about" data-i18n="nav_about">About</a>
       <a href="#work" data-i18n="nav_work">Work</a>
@@ -211,9 +238,9 @@
 
 <main class="page">
   <section class="profile">
-    <div class="avatar"><img src="https://cdn.discordapp.com/avatars/291463810449932298/5ecf715d514911b873328fa9fd734567.png?size=256" alt="Swan avatar"><span class="pet cat" aria-hidden="true">🐈</span><span class="pet panda" aria-hidden="true">🐼</span></div>
+    <div class="avatar"><img src="img/avatar.png" alt="Swan, Roblox developer"><span class="pet cat" aria-hidden="true">🐈</span><span class="pet panda" aria-hidden="true">🐼</span></div>
     <div class="info">
-      <h1>Swan</h1>
+      <h1>Swan <span class="role" data-i18n="role">Roblox Developer</span></h1>
       <p class="now">🧟 <span data-i18n="now">Currently building Untitled Zombie Game</span></p>
       <p class="handle">@IamSwanDEV · <span class="status" data-i18n="status">Available for remote work</span></p>
       <div class="stats">
@@ -221,7 +248,7 @@
         <div><b id="n-videos"></b><span data-i18n="stat_videos">Videos</span></div>
         <div><b>CET</b><span data-i18n="stat_tz">Time zone</span></div>
       </div>
-      <p class="tagline" data-i18n="tagline">Roblox scripter building gameplay systems in Luau: combat, abilities, movement, data and UI. French, currently based in Berlin (CET), working remotely.</p>
+      <p class="tagline" data-i18n="tagline">Roblox developer and scripter building gameplay systems in Luau: combat, abilities, movement, data and UI. French, currently based in Berlin (CET), working remotely.</p>
       <div class="btns">
         <a class="btn primary" href="#work" data-i18n="see_work">See my work</a>
         <a class="btn" href="#cv" data-i18n="cv_btn">My CV</a>
@@ -327,8 +354,8 @@
       nav_exp: "Experience", exp_title: "Experience",
       exp_sub: "Over the last couple of years, many games and studios trusted me to help turn their ideas into reality. Here are the games I worked on and the role I held.",
       nav_work: "Work", nav_skills: "Skills", nav_contact: "Contact",
-      status: "Available for remote work",
-      tagline: "Roblox scripter building gameplay systems in Luau: combat, abilities, movement, data and UI. French, currently based in Berlin (CET), working remotely.",
+      status: "Available for remote work", role: "Roblox Developer",
+      tagline: "Roblox developer and scripter building gameplay systems in Luau: combat, abilities, movement, data and UI. French, currently based in Berlin (CET), working remotely.",
       see_work: "See my work", cv_btn: "My CV", cv_title: "CV", cv_sub: "My resume on one page. Click it to open it full size.", cv_pdf: "Download PDF", cv_open: "↗ Open full size", cv_other: "Version française", cv_k_format: "Format", cv_v_format: "PDF, A4, 1 page", cv_k_lang: "Languages", cv_alt: "Swan Sarli's CV", discord_btn: "Discord: iamswan", server_btn: "Discord server",
       work_title: "Work", work_sub: "Systems I scripted. Click a video to play it.",
       p1_t: "Fly System", p1_d: "Free-flight movement with smooth camera follow and responsive controls.",
@@ -355,7 +382,8 @@
       exp_sub: "Ces deux dernières années, de nombreux studios et jeux m'ont fait confiance pour construire leurs idées et les rendre réalité. Voici les jeux sur lesquels j'ai travaillé et le rôle que j'y ai occupé.",
       nav_work: "Projets", nav_skills: "Compétences", nav_contact: "Contact",
       status: "Disponible en télétravail",
-      tagline: "Scripteur Roblox : je crée des systèmes de gameplay en Luau (combat, capacités, déplacements, données et UI). Français, actuellement à Berlin (CET), en télétravail.",
+      role: "Développeur Roblox",
+      tagline: "Développeur et scripteur Roblox : je crée des systèmes de gameplay en Luau (combat, capacités, déplacements, données et UI). Français, actuellement à Berlin (CET), en télétravail.",
       see_work: "Voir mes projets", cv_btn: "Mon CV", cv_title: "CV", cv_sub: "Mon CV sur une page. Cliquez dessus pour l'ouvrir en grand.", cv_pdf: "Télécharger le PDF", cv_open: "↗ Ouvrir en grand", cv_other: "English version", cv_k_format: "Format", cv_v_format: "PDF, A4, 1 page", cv_k_lang: "Langues", cv_alt: "CV de Swan Sarli", discord_btn: "Discord : iamswan", server_btn: "Serveur Discord",
       work_title: "Projets", work_sub: "Systèmes que j'ai scriptés. Cliquez sur une vidéo pour la lancer.",
       p1_t: "Système de vol", p1_d: "Vol libre avec caméra fluide et contrôles réactifs.",
