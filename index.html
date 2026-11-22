@@ -213,6 +213,14 @@
           </div>
         </article>
         <article class="card sticker">
+          <a class="video" href="https://www.roblox.com/games/103140548975456/Woven" target="_blank" rel="noopener" aria-label="Play Woven on Roblox"><img src="img/woven.png" alt="" loading="lazy"></a>
+          <div class="body">
+            <h3 data-i18n="p6_t">Woven</h3>
+            <p data-i18n="p6_d">Action RPG on Roblox with 500k+ visits. Channelers weave five elements into spells, Guardians fight with sword forms. Head of UX (UI kit, HUD and menus on PC and mobile), plus full-stack work on combat, saves and the economy.</p>
+            <div class="tags"><span class="tag">Luau</span><span class="tag">UX</span><span class="tag">Combat</span><span class="tag">Saves</span><span class="tag">Mobile</span></div>
+          </div>
+        </article>
+        <article class="card sticker">
           <button class="video" type="button" data-yt="01Mcd13_6Ts" aria-label="Play Roblox Demo 1"></button>
           <div class="body">
             <h3 data-i18n="p5_t">Roblox Demo 1</h3>
@@ -288,6 +296,7 @@
       p3_t: "Ben 10 Demo", p3_d: "Alien transformation gameplay demo: form switching, abilities and effects.",
       p4_t: "Untitled Zombie Game", p4_d: "Open-world TPS in development, team of 2, all built in 1 week: infected with per-limb health, guns with attachments and durability, synced weather and seasons, sound occlusion, and live config pushed to every server without restarts.",
       p5_t: "Roblox Demo 1", p5_d: "Gameplay systems demo.",
+      p6_t: "Woven", p6_d: "Action RPG on Roblox with 500k+ visits. Channelers weave five elements into spells, Guardians fight with sword forms. Head of UX (UI kit, HUD and menus on PC and mobile), plus full-stack work on combat, saves and the economy.",
       skills_title: "Skills", skills_sub: "What I work with.",
       sk_roblox: "Roblox", sk_workflow: "Workflow", sk_ai: "AI workflows", sk_other: "Beyond Roblox",
       contact_title: "Let's work together",
@@ -307,6 +316,7 @@
       p3_t: "Démo Ben 10", p3_d: "Démo de transformations : changement de forme, capacités et effets.",
       p4_t: "Untitled Zombie Game", p4_d: "TPS en monde ouvert en développement, équipe de 2, le tout construit en 1 semaine : infectés avec santé par membre, armes avec accessoires et usure, météo et saisons synchronisées, occlusion du son, et configuration modifiable en direct sur tous les serveurs sans redémarrage.",
       p5_t: "Démo Roblox 1", p5_d: "Démo de systèmes de gameplay.",
+      p6_t: "Woven", p6_d: "RPG d'action sur Roblox, plus de 500 000 visites. Les Channelers tissent cinq éléments en sorts, les Guardians combattent à l'épée. Responsable UX (kit UI, HUD et menus sur PC et mobile), et développement full-stack du combat, des sauvegardes et de l'économie.",
       skills_title: "Compétences", skills_sub: "Mes outils.",
       sk_roblox: "Roblox", sk_workflow: "Méthodes", sk_ai: "Workflows IA", sk_other: "Hors Roblox",
       contact_title: "Travaillons ensemble",
@@ -363,7 +373,7 @@
   setLang(lang);
 
   // Thumbnail first, iframe only on click: keeps the page fast with many videos.
-  document.querySelectorAll(".video").forEach(v => {
+  document.querySelectorAll(".video[data-yt]").forEach(v => {
     const id = v.dataset.yt;
     v.innerHTML = `<img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy">`;
     v.addEventListener("click", () => {
