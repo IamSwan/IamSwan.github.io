@@ -45,9 +45,12 @@
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  /* Faint cats and pandas scattered over the page background. */
-  body { margin: 0; color: var(--text); font: 15px/1.5 "Inter", system-ui, sans-serif;
-    background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cg opacity='.07' font-size='22'%3E%3Ctext x='30' y='60' transform='rotate(-15 30 60)'%3E%F0%9F%90%88%3C/text%3E%3Ctext x='150' y='175' transform='rotate(12 150 175)'%3E%F0%9F%90%BC%3C/text%3E%3C/g%3E%3C/svg%3E"); }
+  body { margin: 0; color: var(--text); font: 15px/1.5 "Inter", system-ui, sans-serif; background: var(--bg); }
+  /* Faint cats and pandas on a fixed layer behind the page; JS sets --py (-scrollY) so each tile layer scrolls at its own speed (parallax). */
+  body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cg opacity='.07' font-size='22'%3E%3Ctext x='30' y='60' transform='rotate(-15 30 60)'%3E%F0%9F%90%88%3C/text%3E%3C/g%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cg opacity='.07' font-size='22'%3E%3Ctext x='150' y='175' transform='rotate(12 150 175)'%3E%F0%9F%90%BC%3C/text%3E%3C/g%3E%3C/svg%3E");
+    background-position: 0 calc(var(--py, 0px) * .2), 0 calc(var(--py, 0px) * .45); }
   h2[data-emo]::before { content: attr(data-emo); margin-right: .4em; }
   a { color: inherit; }
   button, input { font: inherit; color: inherit; }
@@ -624,6 +627,19 @@
   console.log("%cHi fellow dev 🐈🐼", "font: 700 16px Inter, sans-serif; color: #00b06f", "\nLike what you see? Message me on Discord: iamswan. (Psst: try the Konami code.)");
 
   document.getElementById("year").textContent = new Date().getFullYear();
+
+  // Parallax: feed the scroll offset to the background layers (see body::before), once per frame.
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    let ticking = false;
+    addEventListener("scroll", () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        document.body.style.setProperty("--py", -scrollY + "px");
+        ticking = false;
+      });
+    }, { passive: true });
+  }
 </script>
 <!-- Visitor stats: https://iamswan.goatcounter.com (no cookies, skips localhost and file://) -->
 <script data-goatcounter="https://iamswan.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
