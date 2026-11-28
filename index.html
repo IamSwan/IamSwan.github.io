@@ -108,6 +108,8 @@
   .tiles { display: grid; gap: 16px 12px; }
   .tiles.wide { grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr)); }
   .tiles.square { grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr)); }
+  .group + .group { margin-top: 28px; }
+  .group h3 { margin: 0 0 12px; font-size: 1.05rem; color: var(--muted); }
   .tile { background: none; border: 0; padding: 0; text-align: left; display: block; text-decoration: none; }
   .tile .thumb { position: relative; border-radius: var(--radius); overflow: hidden; background: var(--surface); transition: transform .15s, box-shadow .15s; }
   .tiles.wide .thumb { aspect-ratio: 16/9; }
@@ -285,7 +287,10 @@
   <section id="experience">
     <div class="head"><h2 data-emo="🎮" data-i18n="exp_title">Experience</h2></div>
     <p class="sub" data-i18n="exp_sub">Over the last couple of years, many games and studios trusted me to help turn their ideas into reality. Here are the games I worked on and the role I held.</p>
-    <div class="tiles square" id="exp-list"></div>
+    <div id="exp-list">
+      <div class="group"><h3 data-i18n="exp_active">Active projects</h3><div class="tiles square" id="exp-active"></div></div>
+      <div class="group"><h3 data-i18n="exp_inactive">Inactive projects</h3><div class="tiles square" id="exp-inactive"></div></div>
+    </div>
   </section>
 
   <p class="none" id="no-results" hidden data-i18n="no_results">No results.</p>
@@ -355,6 +360,7 @@
   const I18N = {
     en: {
       nav_exp: "Experience", exp_title: "Experience",
+      exp_active: "Active projects", exp_inactive: "Inactive projects",
       exp_sub: "Over the last couple of years, many games and studios trusted me to help turn their ideas into reality. Here are the games I worked on and the role I held.",
       nav_work: "Work", nav_skills: "Skills", nav_contact: "Contact",
       status: "Available for remote work", role: "Roblox Developer",
@@ -382,6 +388,7 @@
     },
     fr: {
       nav_exp: "Expérience", exp_title: "Expérience",
+      exp_active: "Projets actifs", exp_inactive: "Projets inactifs",
       exp_sub: "Ces deux dernières années, de nombreux studios et jeux m'ont fait confiance pour construire leurs idées et les rendre réalité. Voici les jeux sur lesquels j'ai travaillé et le rôle que j'y ai occupé.",
       nav_work: "Projets", nav_skills: "Compétences", nav_contact: "Contact",
       status: "Disponible en télétravail",
@@ -441,8 +448,8 @@
   ];
 
   const EXPERIENCE = [
-    { game: "Untitled Zombie Game", en: "Developer, team of 2 (in development)", fr: "Développeur, équipe de 2 (en développement)" },
-    { game: "Woven", url: WOVEN_URL, img: "img/woven.png", en: "Full-stack developer, head of UX", fr: "Développeur full-stack, responsable UX" },
+    { game: "Untitled Zombie Game", active: true, en: "Developer, team of 2 (in development)", fr: "Développeur, équipe de 2 (en développement)" },
+    { game: "Woven", url: WOVEN_URL, active: true, img: "img/woven.png", en: "Full-stack developer, head of UX", fr: "Développeur full-stack, responsable UX" },
     { game: "Inheritance", en: "Full-stack work and framework design (on break)", fr: "Développement full-stack et conception du framework (en pause)" },
     { game: "Rivrs", en: "Module developer, 4-month internship (French Roblox studio)", fr: "Développeur de modules, stage de 4 mois (studio Roblox français)" },
     { game: "Alien Verse", en: "Former co-owner / head developer", fr: "Ancien co-propriétaire / développeur principal" },
@@ -501,9 +508,11 @@
   }
 
   function renderExperience() {
-    document.getElementById("exp-list").replaceChildren(...EXPERIENCE.map(e => tile({
-      name: e.game, meta: e[lang], url: e.url, img: e.img, text: initials(e.game)
-    })));
+    for (const active of [true, false]) {
+      document.getElementById(active ? "exp-active" : "exp-inactive").replaceChildren(...EXPERIENCE.filter(e => !!e.active === active).map(e => tile({
+        name: e.game, meta: e[lang], url: e.url, img: e.img, text: initials(e.game)
+      })));
+    }
   }
 
   const dialog = document.getElementById("game");
@@ -536,6 +545,7 @@
       t.hidden = q !== "" && !t.dataset.search.includes(q);
       if (!t.hidden) shown++;
     });
+    document.querySelectorAll("#exp-list .group").forEach(g => g.hidden = !g.querySelector(".tile:not([hidden])"));
     document.getElementById("no-results").hidden = shown > 0;
   }
   search.addEventListener("input", applySearch);
